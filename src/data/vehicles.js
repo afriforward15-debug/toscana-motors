@@ -11,8 +11,6 @@ export const DEALER_INFO = {
   website: 'www.toscanamotors.co.za',
 };
 
-export const HERO_VIDEO_URL = '/assets/videos/hero-showroom-reel.mp4';
-
 export const INITIAL_VEHICLES = [
   {
     "id": "tm-641022",
@@ -39,7 +37,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/641022-3.webp",
       "/assets/inventory/641022-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-641022.mp4",
     "isNewArrival": true,
     "featured": true,
     "status": "Available",
@@ -77,7 +74,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/641021-3.webp",
       "/assets/inventory/641021-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-641021.mp4",
     "isNewArrival": true,
     "featured": true,
     "status": "Available",
@@ -115,7 +111,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/641020-3.webp",
       "/assets/inventory/641020-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-641020.mp4",
     "isNewArrival": true,
     "featured": true,
     "status": "Available",
@@ -153,7 +148,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/641019-3.webp",
       "/assets/inventory/641019-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-641019.mp4",
     "isNewArrival": true,
     "featured": true,
     "status": "Available",
@@ -191,7 +185,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/626539-3.webp",
       "/assets/inventory/626539-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-626539.mp4",
     "isNewArrival": false,
     "featured": true,
     "status": "Available",
@@ -229,7 +222,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/623197-3.webp",
       "/assets/inventory/623197-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-623197.mp4",
     "isNewArrival": false,
     "featured": true,
     "status": "Available",
@@ -267,7 +259,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/623196-3.webp",
       "/assets/inventory/623196-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-623196.mp4",
     "isNewArrival": false,
     "featured": true,
     "status": "Available",
@@ -305,7 +296,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/623195-3.webp",
       "/assets/inventory/623195-4.webp"
     ],
-    "videoUrl": "/assets/videos/tour-623195.mp4",
     "isNewArrival": false,
     "featured": true,
     "status": "Available",
@@ -343,7 +333,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/623187-3.webp",
       "/assets/inventory/623187-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -381,7 +370,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/623186-3.webp",
       "/assets/inventory/623186-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -415,7 +403,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/611804-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -453,7 +440,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/595942-3.webp",
       "/assets/inventory/595942-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -491,7 +477,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/595932-3.webp",
       "/assets/inventory/595932-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -529,7 +514,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/595848-3.webp",
       "/assets/inventory/595848-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -563,7 +547,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/595818-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -597,7 +580,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584037-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -632,7 +614,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/584036-0.webp",
       "/assets/inventory/584036-1.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -666,7 +647,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584035-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -700,7 +680,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584033-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -738,7 +717,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/584032-3.webp",
       "/assets/inventory/584032-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -776,7 +754,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/584031-3.webp",
       "/assets/inventory/584031-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -814,7 +791,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/584029-3.webp",
       "/assets/inventory/584029-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -848,7 +824,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584028-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -882,7 +857,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584023-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -916,7 +890,6 @@ export const INITIAL_VEHICLES = [
     "gallery": [
       "/assets/inventory/584021-0.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -954,7 +927,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/583299-3.webp",
       "/assets/inventory/583299-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -992,7 +964,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/583296-3.webp",
       "/assets/inventory/583296-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",
@@ -1030,7 +1001,6 @@ export const INITIAL_VEHICLES = [
       "/assets/inventory/581544-3.webp",
       "/assets/inventory/581544-4.webp"
     ],
-    "videoUrl": "",
     "isNewArrival": false,
     "featured": false,
     "status": "Available",

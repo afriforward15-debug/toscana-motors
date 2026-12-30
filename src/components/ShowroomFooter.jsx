@@ -190,7 +190,7 @@ export default function ShowroomFooter({ onOpenDealerPortal }) {
             <div>
               <h4>Dealer Management</h4>
               <p style={{ fontSize: '0.84rem', marginBottom: 12 }}>
-                Add new stock, attach walkaround videos, or mark vehicles as Sold in seconds.
+                Add new stock, upload car photos, or mark vehicles as Sold in seconds.
               </p>
               <button
                 type="button"

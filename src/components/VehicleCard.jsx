@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import {
   Heart,
-  Play,
   Camera,
   Gauge,
   Fuel,
@@ -25,64 +24,15 @@ export default function VehicleCard({
   onToggleCompare,
   onOpenDetail,
 }) {
-  const videoRef = useRef(null);
-  const [mountVideo, setMountVideo] = useState(false);
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
-
   const monthly = calculateMonthlyPayment({ price: vehicle.price });
   const isSold = vehicle.status === 'Sold';
-
-  const handleMouseEnter = () => {
-    if (!vehicle.videoUrl || isSold) return;
-    setMountVideo(true);
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => setIsPlayingVideo(true))
-          .catch(() => setIsPlayingVideo(false));
-      }
-    }
-  };
-
-  const handleToggleMobileVideo = (e) => {
-    e.stopPropagation();
-    if (!vehicle.videoUrl || isSold) return;
-    if (isPlayingVideo) {
-      videoRef.current?.pause();
-      setIsPlayingVideo(false);
-    } else {
-      setMountVideo(true);
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.currentTime = 0;
-          videoRef.current
-            .play()
-            .then(() => setIsPlayingVideo(true))
-            .catch(() => setIsPlayingVideo(false));
-        }
-      }, 40);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-    setIsPlayingVideo(false);
-  };
 
   const waUrl = buildWhatsAppUrl(
     `Hi Toscana Motors, I'm interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock: ${vehicle.stockNo}) listed at ${formatZAR(vehicle.price)}. Is it still available?`
   );
 
   return (
-    <article
-      className="vehicle-card"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
+    <article className="vehicle-card">
       <div
         className="vehicle-media"
         onClick={() => onOpenDetail(vehicle)}
@@ -97,19 +47,6 @@ export default function VehicleCard({
           decoding="async"
         />
 
-        {mountVideo && vehicle.videoUrl && !isSold && (
-          <video
-            ref={videoRef}
-            className={`vehicle-hover-video ${isPlayingVideo ? 'playing' : ''}`}
-            src={vehicle.videoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            onPlaying={() => setIsPlayingVideo(true)}
-          />
-        )}
-
         {isSold && (
           <div className="sold-overlay">
             <span className="sold-stamp">SOLD</span>
@@ -122,17 +59,6 @@ export default function VehicleCard({
               <span className="badge badge-sold">Sold</span>
             ) : (
               vehicle.isNewArrival && <span className="badge badge-new">Just Arrived</span>
-            )}
-            {vehicle.videoUrl && !isSold && (
-              <button
-                type="button"
-                className="badge badge-video"
-                onClick={handleToggleMobileVideo}
-                aria-label={isPlayingVideo ? 'Pause car video tour' : 'Play car video tour'}
-              >
-                <Play size={11} fill="currentColor" />
-                {isPlayingVideo ? 'Playing Tour' : 'Video Tour'}
-              </button>
             )}
           </div>
 

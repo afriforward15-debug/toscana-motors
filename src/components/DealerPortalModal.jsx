@@ -20,7 +20,6 @@ export default function DealerPortalModal({
     transmission: 'Automatic',
     fuel: 'Diesel',
     image: '/assets/inventory/641019-0.webp',
-    videoUrl: '/assets/videos/tour-641019.mp4',
   });
 
   const handleSubmit = (e) => {
@@ -41,9 +40,8 @@ export default function DealerPortalModal({
       color: 'Showroom Metallic',
       serviceHistory: 'Full Service History',
       condition: 'DEKRA Certified • Roadworthy',
-      image: form.image || '/assets/cars/bmw-520d.webp',
-      gallery: [form.image || '/assets/cars/bmw-520d.webp'],
-      videoUrl: form.videoUrl.trim(),
+      image: form.image || '/assets/inventory/641019-0.webp',
+      gallery: [form.image || '/assets/inventory/641019-0.webp'],
       isNewArrival: true,
       featured: true,
       status: 'Available',
@@ -179,27 +177,18 @@ export default function DealerPortalModal({
                 </div>
               </div>
 
-              <div className="form-group" style={{ marginBottom: 12 }}>
-                <label>Showroom Photo Preset or URL</label>
+              <div className="form-group" style={{ marginBottom: 16 }}>
+                <label>Showroom Photo Preset</label>
                 <select
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
                 >
+                  <option value="/assets/inventory/641019-0.webp">VW Tiguan R-Line</option>
+                  <option value="/assets/inventory/641021-0.webp">Audi A5 S-Line Coupe</option>
+                  <option value="/assets/inventory/641020-0.webp">VW Taigo 1.0</option>
+                  <option value="/assets/inventory/641022-0.webp">Suzuki Swift Auto</option>
                   <option value="/assets/cars/bmw-520d.webp">BMW Royal Blue Studio</option>
-                  <option value="/assets/cars/toyota-hilux.webp">Toyota Hilux White Studio</option>
-                  <option value="/assets/cars/vw-amarok.webp">VW Amarok White Studio</option>
-                  <option value="/assets/cars/mercedes-c200.webp">Mercedes-Benz Black Studio</option>
-                  <option value="/assets/cars/ford-ranger.webp">Ford Ranger Grey Studio</option>
                 </select>
-              </div>
-
-              <div className="form-group" style={{ marginBottom: 16 }}>
-                <label>Walkaround Video URL (Optional MP4)</label>
-                <input
-                  placeholder="https://...mp4"
-                  value={form.videoUrl}
-                  onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
-                />
               </div>
 
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>

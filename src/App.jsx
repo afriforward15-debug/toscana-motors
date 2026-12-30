@@ -11,7 +11,7 @@ import FinanceTradeIn from './components/FinanceTradeIn';
 import ShowroomFooter from './components/ShowroomFooter';
 import DealerPortalModal from './components/DealerPortalModal';
 
-const STORAGE_KEY = 'toscana_motors_stock_v4';
+const STORAGE_KEY = 'toscana_motors_stock_v5';
 
 const DEFAULT_FILTERS = {
   query: '',
@@ -20,7 +20,6 @@ const DEFAULT_FILTERS = {
   maxPrice: 'All',
   fuel: 'All',
   sort: 'featured',
-  videoOnly: false,
   savedOnly: false,
 };
 
@@ -75,7 +74,6 @@ export default function App() {
       if (filters.bodyType !== 'All' && v.bodyType !== filters.bodyType) return false;
       if (filters.fuel !== 'All' && v.fuel !== filters.fuel) return false;
       if (filters.maxPrice !== 'All' && v.price > Number(filters.maxPrice)) return false;
-      if (filters.videoOnly && !v.videoUrl) return false;
       if (filters.savedOnly && !savedIds.includes(v.id)) return false;
       if (q) {
         const hay = `${v.year} ${v.make} ${v.model} ${v.stockNo} ${v.bodyType}`.toLowerCase();

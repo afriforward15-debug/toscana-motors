@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, SlidersHorizontal, PlayCircle, Heart } from 'lucide-react';
+import { Search, SlidersHorizontal, Heart } from 'lucide-react';
 import VehicleCard from './VehicleCard';
 
 export default function InventorySection({
@@ -34,8 +34,8 @@ export default function InventorySection({
             </div>
             <h2 className="section-title">Explore Certified Pre-Owned Vehicles</h2>
             <p className="section-subtitle">
-              Hover over any vehicle with a <strong>Video Tour</strong> badge for an instant
-              walkaround preview, or open any car to customize your South African bank finance.
+              Browse all quality pre-owned vehicles in stock, compare up to 3 cars side-by-side, or
+              open any vehicle to calculate your South African bank finance.
             </p>
           </div>
         </div>
@@ -125,15 +125,6 @@ export default function InventorySection({
             </div>
 
             <div className="filter-toggles">
-              <button
-                type="button"
-                className={`toggle-chip ${filters.videoOnly ? 'active' : ''}`}
-                onClick={() => onChangeFilter('videoOnly', !filters.videoOnly)}
-              >
-                <PlayCircle size={14} />
-                Video Tours Only
-              </button>
-
               <button
                 type="button"
                 className={`toggle-chip ${filters.savedOnly ? 'active' : ''}`}

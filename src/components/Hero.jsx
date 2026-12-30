@@ -3,12 +3,10 @@ import {
   Search,
   ArrowRight,
   Sparkles,
-  PlayCircle,
   MessageCircle,
 } from 'lucide-react';
 import {
   DEALER_INFO,
-  HERO_VIDEO_URL,
   formatZAR,
   formatKm,
   buildWhatsAppUrl,
@@ -26,8 +24,6 @@ export default function Hero({
   const showcaseList = newArrivals.length > 0 ? newArrivals : vehicles.slice(0, 4);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
 
   const [selectedMake, setSelectedMake] = useState('All');
   const [selectedBody, setSelectedBody] = useState('All');
@@ -57,21 +53,7 @@ export default function Hero({
   return (
     <section id="top" className="hero">
       <div className="hero-media">
-        {!videoPlaying && <div className="hero-poster-fallback" />}
-        {!videoFailed && (
-          <video
-            className="hero-video"
-            src={HERO_VIDEO_URL}
-            poster="/assets/cars/bmw-520d.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onPlaying={() => setVideoPlaying(true)}
-            onError={() => setVideoFailed(true)}
-          />
-        )}
+        <div className="hero-poster-fallback" />
       </div>
       <div className="hero-overlay" />
 
@@ -88,8 +70,8 @@ export default function Hero({
             </h1>
 
             <p className="hero-subtitle">
-              Hand-picked, DEKRA-certified pre-owned vehicles with instant South African bank
-              finance, video walkarounds, and nationwide delivery from 19 Monument Road, Kempton Park.
+              Hand-picked, quality pre-owned vehicles with instant South African bank finance,
+              full photo galleries, and nationwide delivery from 19 Monument Road, Kempton Park.
             </p>
 
             <div className="hero-cta-row">
@@ -272,15 +254,6 @@ export default function Hero({
               onClick={() => onQuickFilter({ maxPrice: '160000' })}
             >
               Under R 160 000
-            </button>
-            <button
-              type="button"
-              className="quick-pill"
-              onClick={() => onQuickFilter({ videoOnly: true })}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
-            >
-              <PlayCircle size={14} />
-              With Video Tour
             </button>
           </div>
         </form>

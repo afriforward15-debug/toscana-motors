@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   X,
   Camera,
-  PlayCircle,
   CheckCircle2,
   Calculator,
   MessageCircle,
@@ -18,7 +17,6 @@ import {
 } from '../data/vehicles';
 
 export default function VehicleModal({ vehicle, onClose, onShowToast }) {
-  const [mediaTab, setMediaTab] = useState('photos');
   const [activePhoto, setActivePhoto] = useState(0);
 
   // SA Finance Calculator state
@@ -79,75 +77,34 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
 
         <div className="modal-body">
           <div className="detail-grid">
-            {/* LEFT COLUMN: GALLERY + VIDEO + SPECS */}
+            {/* LEFT COLUMN: PHOTO GALLERY + SPECS */}
             <div>
               <div className="media-tabs">
-                <button
-                  type="button"
-                  className={`media-tab ${mediaTab === 'photos' ? 'active' : ''}`}
-                  onClick={() => setMediaTab('photos')}
-                >
+                <span className="media-tab active">
                   <Camera size={15} />
-                  Photos ({photos.length})
-                </button>
-                {vehicle.videoUrl && (
-                  <button
-                    type="button"
-                    className={`media-tab ${mediaTab === 'video' ? 'active' : ''}`}
-                    onClick={() => setMediaTab('video')}
-                  >
-                    <PlayCircle size={15} />
-                    Video Walkaround
-                  </button>
-                )}
+                  Gallery ({photos.length} Photo{photos.length === 1 ? '' : 's'})
+                </span>
               </div>
 
               <div className="detail-stage">
-                {mediaTab === 'video' && vehicle.videoUrl ? (
-                  <video
-                    src={vehicle.videoUrl}
-                    poster={vehicle.image}
-                    controls
-                    autoPlay
-                    playsInline
-                  />
-                ) : (
-                  <img
-                    src={photos[activePhoto] || vehicle.image}
-                    alt={`${vehicle.make} ${vehicle.model}`}
-                  />
-                )}
+                <img
+                  src={photos[activePhoto] || vehicle.image}
+                  alt={`${vehicle.make} ${vehicle.model}`}
+                />
               </div>
 
-              {photos.length > 0 && (
+              {photos.length > 1 && (
                 <div className="detail-thumbs">
                   {photos.map((src, i) => (
                     <button
                       key={i}
                       type="button"
-                      className={`detail-thumb ${mediaTab === 'photos' && i === activePhoto ? 'active' : ''}`}
-                      onClick={() => {
-                        setMediaTab('photos');
-                        setActivePhoto(i);
-                      }}
+                      className={`detail-thumb ${i === activePhoto ? 'active' : ''}`}
+                      onClick={() => setActivePhoto(i)}
                     >
                       <img src={src} alt={`View ${i + 1}`} />
                     </button>
                   ))}
-                  {vehicle.videoUrl && (
-                    <button
-                      type="button"
-                      className={`detail-thumb detail-thumb-video ${mediaTab === 'video' ? 'active' : ''}`}
-                      onClick={() => setMediaTab('video')}
-                      title="Watch Car Video Tour"
-                    >
-                      <img src={vehicle.image} alt="Video tour preview" />
-                      <span className="detail-thumb-play">
-                        <PlayCircle size={18} />
-                        <span>Tour</span>
-                      </span>
-                    </button>
-                  )}
                 </div>
               )}
 
