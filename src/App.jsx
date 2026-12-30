@@ -11,7 +11,7 @@ import FinanceTradeIn from './components/FinanceTradeIn';
 import ShowroomFooter from './components/ShowroomFooter';
 import DealerPortalModal from './components/DealerPortalModal';
 
-const STORAGE_KEY = 'toscana_motors_stock_v1';
+const STORAGE_KEY = 'toscana_motors_stock_v2';
 
 const DEFAULT_FILTERS = {
   query: '',

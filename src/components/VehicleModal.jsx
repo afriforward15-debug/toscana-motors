@@ -119,18 +119,35 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                 )}
               </div>
 
-              {mediaTab === 'photos' && photos.length > 1 && (
+              {photos.length > 0 && (
                 <div className="detail-thumbs">
                   {photos.map((src, i) => (
                     <button
                       key={i}
                       type="button"
-                      className={`detail-thumb ${i === activePhoto ? 'active' : ''}`}
-                      onClick={() => setActivePhoto(i)}
+                      className={`detail-thumb ${mediaTab === 'photos' && i === activePhoto ? 'active' : ''}`}
+                      onClick={() => {
+                        setMediaTab('photos');
+                        setActivePhoto(i);
+                      }}
                     >
                       <img src={src} alt={`View ${i + 1}`} />
                     </button>
                   ))}
+                  {vehicle.videoUrl && (
+                    <button
+                      type="button"
+                      className={`detail-thumb detail-thumb-video ${mediaTab === 'video' ? 'active' : ''}`}
+                      onClick={() => setMediaTab('video')}
+                      title="Watch Car Video Tour"
+                    >
+                      <img src={vehicle.image} alt="Video tour preview" />
+                      <span className="detail-thumb-play">
+                        <PlayCircle size={18} />
+                        <span>Tour</span>
+                      </span>
+                    </button>
+                  )}
                 </div>
               )}
 

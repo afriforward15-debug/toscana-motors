@@ -44,6 +44,21 @@ export default function VehicleCard({
     }
   };
 
+  const handleToggleMobileVideo = (e) => {
+    e.stopPropagation();
+    if (!vehicle.videoUrl || isSold || !videoRef.current) return;
+    if (isPlayingVideo) {
+      videoRef.current.pause();
+      setIsPlayingVideo(false);
+    } else {
+      videoRef.current.currentTime = 0;
+      videoRef.current
+        .play()
+        .then(() => setIsPlayingVideo(true))
+        .catch(() => setIsPlayingVideo(false));
+    }
+  };
+
   const handleMouseLeave = () => {
     if (videoRef.current) {
       videoRef.current.pause();
@@ -100,10 +115,15 @@ export default function VehicleCard({
               vehicle.isNewArrival && <span className="badge badge-new">Just Arrived</span>
             )}
             {vehicle.videoUrl && !isSold && (
-              <span className="badge badge-video">
+              <button
+                type="button"
+                className="badge badge-video"
+                onClick={handleToggleMobileVideo}
+                aria-label={isPlayingVideo ? 'Pause car video tour' : 'Play car video tour'}
+              >
                 <Play size={11} fill="currentColor" />
                 {isPlayingVideo ? 'Playing Tour' : 'Video Tour'}
-              </span>
+              </button>
             )}
           </div>
 

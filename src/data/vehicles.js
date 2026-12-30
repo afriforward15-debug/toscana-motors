@@ -11,16 +11,8 @@ export const DEALER_INFO = {
   website: 'www.toscanamotors.co.za',
 };
 
-// Lightweight, royalty-free HD automotive video loops (with instant studio poster fallbacks)
-export const HERO_VIDEO_URL =
-  'https://assets.mixkit.co/videos/41538/41538-720.mp4';
-
-const SAMPLE_VIDEO_A =
-  'https://assets.mixkit.co/videos/41538/41538-720.mp4';
-const SAMPLE_VIDEO_B =
-  'https://assets.mixkit.co/videos/34563/34563-720.mp4';
-const SAMPLE_VIDEO_C =
-  'https://assets.mixkit.co/videos/42926/42926-720.mp4';
+// Local AI-crafted HD showroom car reel & per-vehicle car tour videos
+export const HERO_VIDEO_URL = '/assets/videos/hero-showroom-reel.mp4';
 
 export const INITIAL_VEHICLES = [
   {
@@ -41,7 +33,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/bmw-520d.jpg',
     gallery: ['/assets/cars/bmw-520d.jpg', '/assets/cars/mercedes-c200.jpg', '/assets/cars/vw-golf-gti.jpg'],
-    videoUrl: SAMPLE_VIDEO_A,
+    videoUrl: '/assets/videos/tour-bmw-520d.mp4',
     isNewArrival: true,
     featured: true,
     status: 'Available',
@@ -67,7 +59,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/toyota-hilux.jpg',
     gallery: ['/assets/cars/toyota-hilux.jpg', '/assets/cars/vw-amarok.jpg', '/assets/cars/ford-ranger.jpg'],
-    videoUrl: SAMPLE_VIDEO_B,
+    videoUrl: '/assets/videos/tour-toyota-hilux.mp4',
     isNewArrival: true,
     featured: true,
     status: 'Available',
@@ -93,7 +85,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/vw-amarok.jpg',
     gallery: ['/assets/cars/vw-amarok.jpg', '/assets/cars/toyota-hilux.jpg', '/assets/cars/ford-ranger.jpg'],
-    videoUrl: SAMPLE_VIDEO_C,
+    videoUrl: '/assets/videos/tour-vw-amarok.mp4',
     isNewArrival: true,
     featured: true,
     status: 'Available',
@@ -119,7 +111,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/toyota-fortuner.jpg',
     gallery: ['/assets/cars/toyota-fortuner.jpg', '/assets/cars/audi-q5.jpg', '/assets/cars/toyota-hilux.jpg'],
-    videoUrl: SAMPLE_VIDEO_B,
+    videoUrl: '/assets/videos/tour-toyota-fortuner.mp4',
     isNewArrival: true,
     featured: true,
     status: 'Available',
@@ -145,7 +137,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/mercedes-c200.jpg',
     gallery: ['/assets/cars/mercedes-c200.jpg', '/assets/cars/bmw-520d.jpg', '/assets/cars/vw-golf-gti.jpg'],
-    videoUrl: SAMPLE_VIDEO_A,
+    videoUrl: '/assets/videos/tour-mercedes-c200.mp4',
     isNewArrival: false,
     featured: true,
     status: 'Available',
@@ -171,7 +163,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/ford-ranger.jpg',
     gallery: ['/assets/cars/ford-ranger.jpg', '/assets/cars/toyota-hilux.jpg', '/assets/cars/vw-amarok.jpg'],
-    videoUrl: SAMPLE_VIDEO_C,
+    videoUrl: '/assets/videos/tour-ford-ranger.mp4',
     isNewArrival: false,
     featured: false,
     status: 'Available',
@@ -197,7 +189,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/vw-golf-gti.jpg',
     gallery: ['/assets/cars/vw-golf-gti.jpg', '/assets/cars/bmw-520d.jpg', '/assets/cars/mercedes-c200.jpg'],
-    videoUrl: SAMPLE_VIDEO_A,
+    videoUrl: '/assets/videos/tour-vw-golf-gti.mp4',
     isNewArrival: false,
     featured: false,
     status: 'Available',
@@ -223,7 +215,7 @@ export const INITIAL_VEHICLES = [
     condition: 'DEKRA Certified • Roadworthy',
     image: '/assets/cars/audi-q5.jpg',
     gallery: ['/assets/cars/audi-q5.jpg', '/assets/cars/toyota-fortuner.jpg', '/assets/cars/bmw-520d.jpg'],
-    videoUrl: '',
+    videoUrl: '/assets/videos/tour-audi-q5.mp4',
     isNewArrival: false,
     featured: false,
     status: 'Available',

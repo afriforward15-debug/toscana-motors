@@ -73,21 +73,26 @@ export default function Navbar({
       </div>
 
       {mobileOpen && (
-        <div
-          style={{
-            background: '#050E24',
-            color: '#fff',
-            padding: '16px 24px 20px',
-            borderTop: '1px solid rgba(255,255,255,0.1)',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="mobile-drawer">
+          <div className="mobile-drawer-links">
             <a href="#showroom" onClick={() => setMobileOpen(false)}>Showroom</a>
-            <a href="#finance-trade" onClick={() => setMobileOpen(false)}>Bank Finance & Trade-In</a>
+            <a href="#finance-trade" onClick={() => setMobileOpen(false)}>Bank Finance &amp; Trade-In</a>
             <a href="#location" onClick={() => setMobileOpen(false)}>19 Monument Rd, Kempton Park</a>
-            <a href={DEALER_INFO.phoneHref} style={{ color: '#7ab4ff', fontWeight: 700 }}>
+            <a href={DEALER_INFO.phoneHref} className="tabular" style={{ color: '#7ab4ff', fontWeight: 700 }}>
               Call {DEALER_INFO.phoneDisplay}
             </a>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%', marginTop: 4 }}
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDealerPortal();
+              }}
+            >
+              <ShieldCheck size={16} />
+              Open Dealer Portal
+            </button>
           </div>
         </div>
       )}

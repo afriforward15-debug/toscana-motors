@@ -20,7 +20,7 @@ export default function DealerPortalModal({
     transmission: 'Automatic',
     fuel: 'Diesel',
     image: '/assets/cars/bmw-520d.jpg',
-    videoUrl: 'https://assets.mixkit.co/videos/41538/41538-720.mp4',
+    videoUrl: '/assets/videos/tour-bmw-520d.mp4',
   });
 
   const handleSubmit = (e) => {
