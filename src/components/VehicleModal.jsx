@@ -3,7 +3,7 @@ import {
   X,
   Camera,
   CheckCircle2,
-  Calculator,
+  Landmark,
   MessageCircle,
   Phone,
   CalendarCheck,
@@ -12,18 +12,11 @@ import {
   DEALER_INFO,
   formatZAR,
   formatKm,
-  calculateMonthlyPayment,
   buildWhatsAppUrl,
 } from '../data/vehicles';
 
 export default function VehicleModal({ vehicle, onClose, onShowToast }) {
   const [activePhoto, setActivePhoto] = useState(0);
-
-  // SA Finance Calculator state
-  const [deposit, setDeposit] = useState(Math.round(vehicle.price * 0.1));
-  const [interestRate, setInterestRate] = useState(11.75);
-  const [months, setMonths] = useState(72);
-  const [balloonPercent, setBalloonPercent] = useState(0);
 
   // Test drive booking state
   const [tdName, setTdName] = useState('');
@@ -32,18 +25,9 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
   const [tdBooked, setTdBooked] = useState(false);
 
   const photos = vehicle.gallery?.length ? vehicle.gallery : [vehicle.image];
-  const monthly = calculateMonthlyPayment({
-    price: vehicle.price,
-    deposit,
-    interestRate,
-    months,
-    balloonPercent,
-  });
-
-  const balloonAmount = Math.round(vehicle.price * (balloonPercent / 100));
 
   const financeWaUrl = buildWhatsAppUrl(
-    `Hi Toscana Motors, I'd like to apply for finance on the ${vehicle.year} ${vehicle.make} ${vehicle.model} (${vehicle.stockNo}) at ${formatZAR(vehicle.price)}.\n\nMy estimate:\n• Deposit: ${formatZAR(deposit)}\n• Term: ${months} months @ ${interestRate}%\n• Balloon: ${balloonPercent}% (${formatZAR(balloonAmount)})\n• Est. Monthly: ${formatZAR(monthly)} p/m`
+    `Hi Toscana Motors, I'd like to enquire about bank finance for the ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock: ${vehicle.stockNo}) listed at ${formatZAR(vehicle.price)}.`
   );
 
   const handleBookTestDrive = (e) => {
@@ -219,93 +203,43 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                 </div>
               </div>
 
-              {/* LIVE SA FINANCE CALCULATOR */}
+              {/* BANK FINANCE APPLICATION CARD (NO PREDICTED RATES) */}
               <div className="calc-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                  <Calculator size={17} color="#003eb8" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                  <Landmark size={17} color="#003eb8" />
                   <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0a1a40' }}>
-                    SA Bank Finance Calculator
+                    Bank Finance Available
                   </h4>
                 </div>
 
-                <div className="calc-result">
-                  <div>
-                    <div style={{ fontSize: '0.74rem', opacity: 0.8 }}>Estimated Installment</div>
-                    <div className="font-display tabular" style={{ fontSize: '1.55rem', fontWeight: 800 }}>
-                      {formatZAR(monthly)} <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>p/m</span>
+                <p style={{ fontSize: '0.86rem', color: '#475569', marginBottom: 12, lineHeight: 1.55 }}>
+                  We arrange finance through all major South African banks including{' '}
+                  <strong>WesBank, MFC, Absa, Standard Bank &amp; FNB</strong>. Installments and
+                  interest rates are tailored directly by the bank based on your profile.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
+                  {[
+                    'Fast same-day finance submission',
+                    'Trade-ins welcome as deposit',
+                    'Cash buyers also welcome',
+                  ].map((item) => (
+                    <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.83rem', color: '#0a1a40', fontWeight: 600 }}>
+                      <CheckCircle2 size={14} color="#003eb8" />
+                      <span>{item}</span>
                     </div>
-                  </div>
-                  <div style={{ textAlign: 'right', fontSize: '0.76rem', opacity: 0.85 }}>
-                    <div>{months} Months</div>
-                    <div>@ {interestRate}% p.a.</div>
-                  </div>
+                  ))}
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 600, marginBottom: 4 }}>
-                      <span>Deposit</span>
-                      <span className="tabular" style={{ color: '#003eb8' }}>{formatZAR(deposit)}</span>
-                    </div>
-                    <input
-                      type="range"
-                      className="calc-range"
-                      min={0}
-                      max={Math.round(vehicle.price * 0.5)}
-                      step={5000}
-                      value={deposit}
-                      onChange={(e) => setDeposit(Number(e.target.value))}
-                    />
-                  </div>
-
-                  <div className="form-grid-2" style={{ marginBottom: 0 }}>
-                    <div className="form-group">
-                      <label>Term (Months)</label>
-                      <select value={months} onChange={(e) => setMonths(Number(e.target.value))}>
-                        {[36, 48, 60, 72].map((m) => (
-                          <option key={m} value={m}>{m} Months</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="form-group">
-                      <label>Interest Rate (%)</label>
-                      <input
-                        type="number"
-                        step="0.25"
-                        min="8"
-                        max="20"
-                        value={interestRate}
-                        onChange={(e) => setInterestRate(Number(e.target.value) || 11.75)}
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 600, marginBottom: 4 }}>
-                      <span>Balloon / Residual ({balloonPercent}%)</span>
-                      <span className="tabular" style={{ color: '#003eb8' }}>{formatZAR(balloonAmount)}</span>
-                    </div>
-                    <input
-                      type="range"
-                      className="calc-range"
-                      min={0}
-                      max={35}
-                      step={5}
-                      value={balloonPercent}
-                      onChange={(e) => setBalloonPercent(Number(e.target.value))}
-                    />
-                  </div>
-
-                  <a
-                    href={financeWaUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-primary"
-                    style={{ width: '100%', marginTop: 4 }}
-                  >
-                    Pre-Approve This Finance Deal
-                  </a>
-                </div>
+                <a
+                  href={financeWaUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                  style={{ width: '100%' }}
+                >
+                  Apply for Finance on WhatsApp
+                </a>
               </div>
 
               {/* BOOK A TEST DRIVE */}

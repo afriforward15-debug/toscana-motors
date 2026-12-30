@@ -35,7 +35,7 @@ export default function InventorySection({
             <h2 className="section-title">Explore Certified Pre-Owned Vehicles</h2>
             <p className="section-subtitle">
               Browse all quality pre-owned vehicles in stock, compare up to 3 cars side-by-side, or
-              open any vehicle to calculate your South African bank finance.
+              open any vehicle to view full photo galleries and apply for bank finance.
             </p>
           </div>
         </div>

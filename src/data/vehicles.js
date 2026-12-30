@@ -1023,29 +1023,6 @@ export function formatKm(km) {
   return Math.round(km).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km';
 }
 
-export function calculateMonthlyPayment({
-  price,
-  deposit = price * 0.1,
-  interestRate = 11.75,
-  months = 72,
-  balloonPercent = 0,
-}) {
-  const principal = Math.max(0, price - deposit);
-  const balloonAmount = price * (balloonPercent / 100);
-  const monthlyRate = interestRate / 100 / 12;
-
-  if (principal <= 0) return 0;
-  if (monthlyRate === 0) return (principal - balloonAmount) / months;
-
-  const discountedBalloon = balloonAmount / Math.pow(1 + monthlyRate, months);
-  const financedBase = Math.max(0, principal - discountedBalloon);
-  const factor =
-    (monthlyRate * Math.pow(1 + monthlyRate, months)) /
-    (Math.pow(1 + monthlyRate, months) - 1);
-
-  return Math.round(financedBase * factor);
-}
-
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${DEALER_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

@@ -12,7 +12,6 @@ import {
 import {
   formatZAR,
   formatKm,
-  calculateMonthlyPayment,
   buildWhatsAppUrl,
 } from '../data/vehicles';
 
@@ -24,7 +23,6 @@ export default function VehicleCard({
   onToggleCompare,
   onOpenDetail,
 }) {
-  const monthly = calculateMonthlyPayment({ price: vehicle.price });
   const isSold = vehicle.status === 'Sold';
 
   const waUrl = buildWhatsAppUrl(
@@ -96,7 +94,7 @@ export default function VehicleCard({
 
         <div className="vehicle-price-box">
           <span className="vehicle-price tabular">{formatZAR(vehicle.price)}</span>
-          <span className="vehicle-monthly tabular">Est. {formatZAR(monthly)} p/m</span>
+          <span className="vehicle-monthly">Bank Finance Available</span>
         </div>
 
         <div className="vehicle-specs">
@@ -126,7 +124,7 @@ export default function VehicleCard({
             onClick={() => onOpenDetail(vehicle)}
           >
             <Eye size={15} />
-            View &amp; Finance
+            View Details
           </button>
           <a
             href={waUrl}

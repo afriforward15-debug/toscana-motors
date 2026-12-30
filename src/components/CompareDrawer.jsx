@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GitCompareArrows, X } from 'lucide-react';
-import { formatZAR, formatKm, calculateMonthlyPayment } from '../data/vehicles';
+import { formatZAR, formatKm } from '../data/vehicles';
 
 export default function CompareDrawer({ vehicles, onRemove, onClear, onOpenDetail }) {
   const [modalOpen, setModalOpen] = useState(false);
@@ -102,7 +102,7 @@ export default function CompareDrawer({ vehicles, onRemove, onClear, onOpenDetai
                 <tbody>
                   {[
                     ['Price', (v) => <strong className="tabular" style={{ color: '#003eb8' }}>{formatZAR(v.price)}</strong>],
-                    ['Est. Monthly', (v) => <span className="tabular">{formatZAR(calculateMonthlyPayment({ price: v.price }))} p/m</span>],
+                    ['Bank Finance', () => <span style={{ color: '#059669', fontWeight: 600 }}>Available (T&amp;Cs apply)</span>],
                     ['Year', (v) => v.year],
                     ['Mileage', (v) => <span className="tabular">{formatKm(v.mileage)}</span>],
                     ['Body Type', (v) => v.bodyType],
@@ -132,7 +132,7 @@ export default function CompareDrawer({ vehicles, onRemove, onClear, onOpenDetai
                             onOpenDetail(v);
                           }}
                         >
-                          View &amp; Finance
+                          View Details
                         </button>
                       </td>
                     ))}
