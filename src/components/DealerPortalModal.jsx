@@ -19,8 +19,8 @@ export default function DealerPortalModal({
     bodyType: 'SUV',
     transmission: 'Automatic',
     fuel: 'Diesel',
-    image: '/assets/cars/bmw-520d.webp',
-    videoUrl: '/assets/videos/tour-bmw-520d.mp4',
+    image: '/assets/inventory/641019-0.webp',
+    videoUrl: '/assets/videos/tour-641019.mp4',
   });
 
   const handleSubmit = (e) => {

@@ -230,10 +230,10 @@ export default function Hero({
                 onChange={(e) => setSelectedMaxPrice(e.target.value)}
               >
                 <option value="All">Any Price</option>
-                <option value="660000">Up to R 660 000</option>
-                <option value="700000">Up to R 700 000</option>
-                <option value="750000">Up to R 750 000</option>
-                <option value="850000">Up to R 850 000</option>
+                <option value="150000">Up to R 150 000</option>
+                <option value="200000">Up to R 200 000</option>
+                <option value="250000">Up to R 250 000</option>
+                <option value="350000">Up to R 350 000</option>
               </select>
             </div>
 
@@ -248,30 +248,30 @@ export default function Hero({
             <button
               type="button"
               className="quick-pill"
-              onClick={() => onQuickFilter({ bodyType: 'Bakkie' })}
+              onClick={() => onQuickFilter({ bodyType: 'Hatchback' })}
             >
-              Double Cab Bakkies
+              Hatchbacks
             </button>
             <button
               type="button"
               className="quick-pill"
               onClick={() => onQuickFilter({ bodyType: 'SUV' })}
             >
-              Family SUVs
+              SUVs &amp; Crossovers
             </button>
             <button
               type="button"
               className="quick-pill"
-              onClick={() => onQuickFilter({ bodyType: 'Sedan' })}
+              onClick={() => onQuickFilter({ bodyType: 'Bakkie' })}
             >
-              Luxury Sedans
+              Bakkies
             </button>
             <button
               type="button"
               className="quick-pill"
-              onClick={() => onQuickFilter({ maxPrice: '680000' })}
+              onClick={() => onQuickFilter({ maxPrice: '160000' })}
             >
-              Under R 680 000
+              Under R 160 000
             </button>
             <button
               type="button"

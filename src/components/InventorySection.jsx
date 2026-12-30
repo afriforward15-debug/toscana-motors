@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, SlidersHorizontal, PlayCircle, Heart } from 'lucide-react';
 import VehicleCard from './VehicleCard';
 
@@ -15,6 +15,14 @@ export default function InventorySection({
   onToggleCompare,
   onOpenDetail,
 }) {
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [filters]);
+
+  const visibleVehicles = vehicles.slice(0, visibleCount);
+  const remaining = Math.max(0, vehicles.length - visibleCount);
   return (
     <section id="showroom" className="section section-showroom">
       <div className="container">
@@ -80,10 +88,10 @@ export default function InventorySection({
               aria-label="Filter by max price"
             >
               <option value="All">Any Price</option>
-              <option value="660000">Up to R 660 000</option>
-              <option value="700000">Up to R 700 000</option>
-              <option value="750000">Up to R 750 000</option>
-              <option value="850000">Up to R 850 000</option>
+              <option value="150000">Up to R 150 000</option>
+              <option value="200000">Up to R 200 000</option>
+              <option value="250000">Up to R 250 000</option>
+              <option value="350000">Up to R 350 000</option>
             </select>
 
             <select
@@ -163,19 +171,33 @@ export default function InventorySection({
             </button>
           </div>
         ) : (
-          <div className="vehicles-grid">
-            {vehicles.map((vehicle) => (
-              <VehicleCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                isSaved={savedIds.includes(vehicle.id)}
-                isCompared={compareIds.includes(vehicle.id)}
-                onToggleSave={onToggleSave}
-                onToggleCompare={onToggleCompare}
-                onOpenDetail={onOpenDetail}
-              />
-            ))}
-          </div>
+          <>
+            <div className="vehicles-grid">
+              {visibleVehicles.map((vehicle) => (
+                <VehicleCard
+                  key={vehicle.id}
+                  vehicle={vehicle}
+                  isSaved={savedIds.includes(vehicle.id)}
+                  isCompared={compareIds.includes(vehicle.id)}
+                  onToggleSave={onToggleSave}
+                  onToggleCompare={onToggleCompare}
+                  onOpenDetail={onOpenDetail}
+                />
+              ))}
+            </div>
+
+            {remaining > 0 && (
+              <div style={{ textAlign: 'center', marginTop: 32 }}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setVisibleCount((c) => c + 12)}
+                >
+                  Load More Vehicles ({remaining} remaining)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>
