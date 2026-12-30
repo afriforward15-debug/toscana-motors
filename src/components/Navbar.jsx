@@ -22,7 +22,7 @@ export default function Navbar({
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a href="#top" className="nav-brand" aria-label="Toscana Motors Home">
-          <img src="/assets/logo.png" alt="Toscana Motors (PTY) LTD" />
+          <img src="/assets/logo.webp" alt="Toscana Motors (PTY) LTD" decoding="async" />
         </a>
 
         <nav className="nav-links" aria-label="Main navigation">

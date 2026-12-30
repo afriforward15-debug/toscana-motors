@@ -19,7 +19,7 @@ export default function DealerPortalModal({
     bodyType: 'SUV',
     transmission: 'Automatic',
     fuel: 'Diesel',
-    image: '/assets/cars/bmw-520d.jpg',
+    image: '/assets/cars/bmw-520d.webp',
     videoUrl: '/assets/videos/tour-bmw-520d.mp4',
   });
 
@@ -41,8 +41,8 @@ export default function DealerPortalModal({
       color: 'Showroom Metallic',
       serviceHistory: 'Full Service History',
       condition: 'DEKRA Certified • Roadworthy',
-      image: form.image || '/assets/cars/bmw-520d.jpg',
-      gallery: [form.image || '/assets/cars/bmw-520d.jpg'],
+      image: form.image || '/assets/cars/bmw-520d.webp',
+      gallery: [form.image || '/assets/cars/bmw-520d.webp'],
       videoUrl: form.videoUrl.trim(),
       isNewArrival: true,
       featured: true,
@@ -185,11 +185,11 @@ export default function DealerPortalModal({
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
                 >
-                  <option value="/assets/cars/bmw-520d.jpg">BMW Royal Blue Studio</option>
-                  <option value="/assets/cars/toyota-hilux.jpg">Toyota Hilux White Studio</option>
-                  <option value="/assets/cars/vw-amarok.jpg">VW Amarok White Studio</option>
-                  <option value="/assets/cars/mercedes-c200.jpg">Mercedes-Benz Black Studio</option>
-                  <option value="/assets/cars/ford-ranger.jpg">Ford Ranger Grey Studio</option>
+                  <option value="/assets/cars/bmw-520d.webp">BMW Royal Blue Studio</option>
+                  <option value="/assets/cars/toyota-hilux.webp">Toyota Hilux White Studio</option>
+                  <option value="/assets/cars/vw-amarok.webp">VW Amarok White Studio</option>
+                  <option value="/assets/cars/mercedes-c200.webp">Mercedes-Benz Black Studio</option>
+                  <option value="/assets/cars/ford-ranger.webp">Ford Ranger Grey Studio</option>
                 </select>
               </div>
 

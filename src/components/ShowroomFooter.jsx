@@ -159,7 +159,7 @@ export default function ShowroomFooter({ onOpenDealerPortal }) {
           <div className="footer-grid">
             <div>
               <div className="footer-logo-wrap">
-                <img src="/assets/logo.png" alt="Toscana Motors" />
+                <img src="/assets/logo.webp" alt="Toscana Motors" loading="lazy" decoding="async" />
               </div>
               <p style={{ fontSize: '0.88rem', lineHeight: 1.65, maxWidth: 320 }}>
                 Quality used cars, bank finance with all major South African institutions, and

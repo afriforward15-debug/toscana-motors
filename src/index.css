@@ -213,8 +213,7 @@ img, video {
 }
 
 .navbar.scrolled {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.98);
   padding: 10px 0;
   box-shadow: 0 6px 24px rgba(5, 14, 36, 0.08);
   border-bottom: 1px solid var(--chrome-200);
@@ -389,14 +388,8 @@ img, video {
 .hero-poster-fallback {
   position: absolute;
   inset: 0;
-  background: url('/assets/cars/bmw-520d.jpg') center/cover no-repeat;
-  animation: slowKenBurns 24s ease-in-out infinite alternate;
-  opacity: 0.55;
-}
-
-@keyframes slowKenBurns {
-  0% { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+  background: url('/assets/cars/bmw-520d.webp') center/cover no-repeat;
+  opacity: 0.58;
 }
 
 .hero-video {
@@ -515,8 +508,7 @@ img, video {
    HERO ROTATING "NEW ARRIVALS" MINI-SHOWCASE
    ========================================================================== */
 .arrivals-widget {
-  background: rgba(10, 26, 64, 0.62);
-  backdrop-filter: blur(20px);
+  background: rgba(7, 19, 48, 0.86);
   border: 1px solid rgba(203, 213, 225, 0.22);
   border-radius: var(--radius-lg);
   padding: 18px;
@@ -967,6 +959,8 @@ img, video {
   flex-direction: column;
   box-shadow: var(--shadow-sm);
   transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
 }
 
 .vehicle-card:hover {
@@ -1042,10 +1036,9 @@ img, video {
 }
 
 .badge-video {
-  background: rgba(5, 14, 36, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(5, 14, 36, 0.88);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .badge-sold {
@@ -1086,8 +1079,7 @@ img, video {
 }
 
 .photo-count-pill {
-  background: rgba(5, 14, 36, 0.76);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 14, 36, 0.84);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 600;

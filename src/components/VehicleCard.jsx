@@ -26,6 +26,7 @@ export default function VehicleCard({
   onOpenDetail,
 }) {
   const videoRef = useRef(null);
+  const [mountVideo, setMountVideo] = useState(false);
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
 
   const monthly = calculateMonthlyPayment({ price: vehicle.price });
@@ -33,6 +34,7 @@ export default function VehicleCard({
 
   const handleMouseEnter = () => {
     if (!vehicle.videoUrl || isSold) return;
+    setMountVideo(true);
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
       const playPromise = videoRef.current.play();
@@ -46,16 +48,21 @@ export default function VehicleCard({
 
   const handleToggleMobileVideo = (e) => {
     e.stopPropagation();
-    if (!vehicle.videoUrl || isSold || !videoRef.current) return;
+    if (!vehicle.videoUrl || isSold) return;
     if (isPlayingVideo) {
-      videoRef.current.pause();
+      videoRef.current?.pause();
       setIsPlayingVideo(false);
     } else {
-      videoRef.current.currentTime = 0;
-      videoRef.current
-        .play()
-        .then(() => setIsPlayingVideo(true))
-        .catch(() => setIsPlayingVideo(false));
+      setMountVideo(true);
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.currentTime = 0;
+          videoRef.current
+            .play()
+            .then(() => setIsPlayingVideo(true))
+            .catch(() => setIsPlayingVideo(false));
+        }
+      }, 40);
     }
   };
 
@@ -87,17 +94,19 @@ export default function VehicleCard({
           src={vehicle.image}
           alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
           loading="lazy"
+          decoding="async"
         />
 
-        {vehicle.videoUrl && !isSold && (
+        {mountVideo && vehicle.videoUrl && !isSold && (
           <video
             ref={videoRef}
             className={`vehicle-hover-video ${isPlayingVideo ? 'playing' : ''}`}
             src={vehicle.videoUrl}
+            autoPlay
             muted
             loop
             playsInline
-            preload="none"
+            onPlaying={() => setIsPlayingVideo(true)}
           />
         )}
 

@@ -27,6 +27,7 @@ export default function Hero({
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   const [selectedMake, setSelectedMake] = useState('All');
   const [selectedBody, setSelectedBody] = useState('All');
@@ -56,17 +57,18 @@ export default function Hero({
   return (
     <section id="top" className="hero">
       <div className="hero-media">
-        <div className="hero-poster-fallback" />
+        {!videoPlaying && <div className="hero-poster-fallback" />}
         {!videoFailed && (
           <video
             className="hero-video"
             src={HERO_VIDEO_URL}
-            poster="/assets/cars/bmw-520d.jpg"
+            poster="/assets/cars/bmw-520d.webp"
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
+            onPlaying={() => setVideoPlaying(true)}
             onError={() => setVideoFailed(true)}
           />
         )}
@@ -177,7 +179,7 @@ export default function Hero({
                     onClick={() => setActiveIndex(idx)}
                     title={`${car.year} ${car.make} ${car.model}`}
                   >
-                    <img src={car.image} alt={car.model} />
+                    <img src={car.thumb || car.image} alt={car.model} decoding="async" />
                   </button>
                 ))}
               </div>
