@@ -434,10 +434,10 @@ button { cursor: pointer; border: none; background: none; }
 
 .confirm-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   background: #ffffff;
   border-radius: 20px;
-  padding: 24px 20px 20px;
+  padding: 22px 18px 18px;
   text-align: center;
   box-shadow: 0 24px 60px rgba(5, 14, 36, 0.35);
 }

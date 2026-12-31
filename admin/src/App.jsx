@@ -566,7 +566,7 @@ export default function App() {
                             {v.year} {v.make} {v.model}
                           </div>
                           <div className="stock-meta tabular">
-                            {v.stock_no} • {formatKm(v.mileage)} • {v.gallery?.length || 1} photos
+                            {v.stock_no} • {formatKm(v.mileage)} • {v.gallery?.length || 1} photo{(v.gallery?.length || 1) === 1 ? '' : 's'}
                           </div>
                           <div className="stock-price tabular">{formatZAR(v.price)}</div>
                         </div>
