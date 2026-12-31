@@ -70,8 +70,9 @@ export default function Hero({
             </h1>
 
             <p className="hero-subtitle">
-              Hand-picked, quality pre-owned vehicles with instant South African bank finance,
-              full photo galleries, and nationwide delivery from 19 Monument Road, Kempton Park.
+              Hand-picked, quality pre-owned vehicles with bank finance available through major
+              South African banks, full photo galleries, and trusted service from 19 Monument Road,
+              Kempton Park.
             </p>
 
             <div className="hero-cta-row">
@@ -94,16 +95,16 @@ export default function Hero({
 
             <div className="hero-stats">
               <div className="hero-stat">
-                <strong>5 Major Banks</strong>
-                <span>Fast Finance Approval</span>
+                <strong>Major SA Banks</strong>
+                <span>Bank Finance Available</span>
               </div>
               <div className="hero-stat">
-                <strong>100% Certified</strong>
-                <span>Roadworthy &amp; Verified</span>
+                <strong>Quality Stock</strong>
+                <span>Inspected &amp; Roadworthy</span>
               </div>
               <div className="hero-stat">
-                <strong>Same-Day</strong>
-                <span>Trade-In Valuations</span>
+                <strong>Trade-Ins</strong>
+                <span>Welcome On All Stock</span>
               </div>
             </div>
           </div>

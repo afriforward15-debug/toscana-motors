@@ -14,18 +14,18 @@ import { DEALER_INFO, buildWhatsAppUrl } from '../data/vehicles';
 const REVIEWS = [
   {
     name: 'Thabo Mokoena',
-    car: '2023 Toyota Hilux Legend',
-    text: 'Best dealership experience in Kempton Park. Bank finance was approved in under 3 hours and the Hilux was spotless on delivery.',
+    car: 'VW Tiguan R-Line',
+    text: 'Best dealership experience in Kempton Park. The team helped us smoothly through the bank finance process and the car was spotless on collection.',
   },
   {
     name: 'Pieter van der Merwe',
-    car: '2022 BMW 520d M Sport',
-    text: 'Transparent pricing, full service books, and zero pressure. Sent me a WhatsApp walkaround video before I drove through from Pretoria.',
+    car: 'Audi A5 S-Line Coupe',
+    text: 'Transparent pricing, helpful sales consultants, and zero pressure. Answered all my questions on WhatsApp before I drove through from Pretoria.',
   },
   {
     name: 'Naledi Khumalo',
-    car: '2022 Toyota Fortuner VX',
-    text: 'They gave me an unbeatable trade-in offer on my old SUV and handled all licensing and roadworthy seamlessly. Truly trusted & reliable.',
+    car: 'VW Polo TSI',
+    text: 'They gave me a fair trade-in offer on my old car and handled all licensing and roadworthy seamlessly. Truly trusted & reliable.',
   },
 ];
 

@@ -32,8 +32,17 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
 
   const handleBookTestDrive = (e) => {
     e.preventDefault();
+    const waUrl = buildWhatsAppUrl(
+      `Hi Toscana Motors, I'd like to book a test drive in Kempton Park.\n\n` +
+        `• Vehicle: ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock: ${vehicle.stockNo})\n` +
+        `• Price: ${formatZAR(vehicle.price)}\n` +
+        `• Name: ${tdName}\n` +
+        `• Phone: ${tdPhone}\n` +
+        `• Preferred Date: ${tdDate}`
+    );
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     setTdBooked(true);
-    onShowToast(`Test drive requested for ${vehicle.year} ${vehicle.make} ${vehicle.model}!`);
+    onShowToast('Opening WhatsApp with your test drive booking...');
   };
 
   return (
@@ -209,7 +218,7 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
                   {[
-                    'Fast same-day finance submission',
+                    'Finance applications submitted to major SA banks',
                     'Trade-ins welcome as deposit',
                     'Cash buyers also welcome',
                   ].map((item) => (
@@ -280,8 +289,9 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                       value={tdDate}
                       onChange={(e) => setTdDate(e.target.value)}
                     />
-                    <button type="submit" className="btn btn-navy" style={{ width: '100%' }}>
-                      Reserve Test Drive Slot
+                    <button type="submit" className="btn btn-whatsapp" style={{ width: '100%' }}>
+                      <MessageCircle size={16} />
+                      Book Test Drive via WhatsApp
                     </button>
                   </form>
                 )}

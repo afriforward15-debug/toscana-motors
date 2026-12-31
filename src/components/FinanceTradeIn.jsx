@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Landmark, CheckCircle2, ArrowRight, RefreshCw } from 'lucide-react';
+import { Landmark, CheckCircle2, ArrowRight, RefreshCw, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/vehicles';
 
 export default function FinanceTradeIn({ onShowToast }) {
@@ -7,7 +7,7 @@ export default function FinanceTradeIn({ onShowToast }) {
     makeModel: '',
     year: '2020',
     mileage: '',
-    condition: 'Excellent',
+    condition: 'Excellent (Full Service History)',
     name: '',
     phone: '',
   });
@@ -15,8 +15,17 @@ export default function FinanceTradeIn({ onShowToast }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const waUrl = buildWhatsAppUrl(
+      `Hi Toscana Motors, I'd like a trade-in valuation for my vehicle.\n\n` +
+        `• Vehicle: ${form.year} ${form.makeModel}\n` +
+        `• Mileage: ${form.mileage} km\n` +
+        `• Condition: ${form.condition}\n` +
+        `• Name: ${form.name}\n` +
+        `• Phone: ${form.phone}`
+    );
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
-    onShowToast('Trade-in valuation request received! We will call you shortly.');
+    onShowToast('Opening WhatsApp with your trade-in details...');
   };
 
   return (
@@ -40,16 +49,16 @@ export default function FinanceTradeIn({ onShowToast }) {
                 }}
               >
                 <Landmark size={15} />
-                Fast South African Bank Finance
+                South African Bank Finance
               </div>
 
               <h2 className="font-display finance-panel-title">
-                Approved With All Major South African Banks
+                Finance Available Through Major South African Banks
               </h2>
 
               <p style={{ color: 'rgba(226, 232, 240, 0.88)', fontSize: '0.96rem' }}>
-                Our dedicated F&amp;I specialists negotiate competitive interest rates and tailored
-                installments — with flexible deposit and residual options.
+                Our team assists with submitting your finance application to major South African
+                banks — terms, deposit, and interest rates are subject to individual bank approval.
               </p>
 
               <div className="banks-grid">
@@ -64,9 +73,9 @@ export default function FinanceTradeIn({ onShowToast }) {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 18 }}>
                 {[
-                  'Same-day pre-approval with 3 months bank statements & ID',
-                  'Optional 2-year unlimited-km mechanical warranties available',
-                  'Nationwide insured vehicle delivery across South Africa',
+                  'Application assistance with 3 months bank statements, payslips & ID',
+                  'Optional extended mechanical warranties available',
+                  'Nationwide vehicle delivery arrangements across South Africa',
                 ].map((item) => (
                   <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.88rem', color: '#e2e8f0' }}>
                     <CheckCircle2 size={16} color="#3385ff" style={{ flexShrink: 0 }} />
@@ -79,14 +88,15 @@ export default function FinanceTradeIn({ onShowToast }) {
             <div style={{ marginTop: 28 }}>
               <a
                 href={buildWhatsAppUrl(
-                  'Hi Toscana Motors, I would like to get pre-approved for vehicle bank finance.'
+                  'Hi Toscana Motors, I would like to enquire about vehicle bank finance.'
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-primary"
+                className="btn btn-whatsapp"
                 style={{ width: '100%' }}
               >
-                Start Finance Pre-Approval on WhatsApp
+                <MessageCircle size={17} />
+                Enquire About Finance on WhatsApp
                 <ArrowRight size={17} />
               </a>
             </div>
@@ -201,8 +211,9 @@ export default function FinanceTradeIn({ onShowToast }) {
                   </div>
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 8 }}>
-                  Request Free Trade-In Offer
+                <button type="submit" className="btn btn-whatsapp" style={{ width: '100%', marginTop: 8 }}>
+                  <MessageCircle size={17} />
+                  Send Trade-In Details via WhatsApp
                   <ArrowRight size={17} />
                 </button>
               </form>
