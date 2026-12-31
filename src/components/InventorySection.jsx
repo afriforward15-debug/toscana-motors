@@ -36,6 +36,8 @@ export default function InventorySection({
   vehicles,
   allVehicles = [],
   loading = false,
+  fetchError = false,
+  onRetry,
   filters,
   onChangeFilter,
   onResetFilters,
@@ -137,6 +139,26 @@ export default function InventorySection({
                 <div style={{ height: 36, width: '100%', borderRadius: 10, background: '#f1f5f9', marginTop: 'auto' }} />
               </div>
             ))}
+          </div>
+        ) : fetchError ? (
+          <div
+            style={{
+              background: '#fff',
+              borderRadius: 18,
+              padding: '48px 20px',
+              textAlign: 'center',
+              border: '1px solid #fecaca',
+            }}
+          >
+            <h3 style={{ color: '#0a1a40', marginBottom: 8 }}>
+              Could not load live showroom inventory
+            </h3>
+            <p style={{ color: '#64748b', marginBottom: 20 }}>
+              Please check your internet connection and tap retry.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={onRetry}>
+              Retry Loading Vehicles
+            </button>
           </div>
         ) : vehicles.length === 0 ? (
               <span>0 vehicles found</span>
@@ -369,6 +391,26 @@ export default function InventorySection({
                 <div style={{ height: 36, width: '100%', borderRadius: 10, background: '#f1f5f9', marginTop: 'auto' }} />
               </div>
             ))}
+          </div>
+        ) : fetchError ? (
+          <div
+            style={{
+              background: '#fff',
+              borderRadius: 18,
+              padding: '48px 20px',
+              textAlign: 'center',
+              border: '1px solid #fecaca',
+            }}
+          >
+            <h3 style={{ color: '#0a1a40', marginBottom: 8 }}>
+              Could not load live showroom inventory
+            </h3>
+            <p style={{ color: '#64748b', marginBottom: 20 }}>
+              Please check your internet connection and tap retry.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={onRetry}>
+              Retry Loading Vehicles
+            </button>
           </div>
         ) : vehicles.length === 0 ? (
           <div

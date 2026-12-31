@@ -53,6 +53,7 @@ export default function App() {
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [photos, setPhotos] = useState([]); // [{ url, file?, preview, isExisting }]
+  const [removedUrls, setRemovedUrls] = useState([]);
   const [saving, setSaving] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
   const [toast, setToast] = useState('');
@@ -156,7 +157,13 @@ export default function App() {
   };
 
   const removePhoto = (idx) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== idx));
+    setPhotos((prev) => {
+      const target = prev[idx];
+      if (target?.isExisting && target.url) {
+        setRemovedUrls((r) => [...r, target.url]);
+      }
+      return prev.filter((_, i) => i !== idx);
+    });
   };
 
   const startAddNew = () => {
@@ -165,6 +172,7 @@ export default function App() {
       stockNo: 'TM-' + Math.floor(700000 + Math.random() * 299999),
     });
     setPhotos([]);
+    setRemovedUrls([]);
     setTab('form');
   };
 
@@ -192,6 +200,7 @@ export default function App() {
         isExisting: true,
       }))
     );
+    setRemovedUrls([]);
     setTab('form');
   };
 
@@ -271,6 +280,17 @@ export default function App() {
       if (form.id) {
         const { error } = await supabase.from('vehicles').update(payload).eq('id', form.id);
         if (error) throw error;
+        // Clean up any removed existing photos from Supabase Storage
+        if (removedUrls.length > 0) {
+          const marker = '/storage/v1/object/public/vehicle-photos/';
+          const pathsToRemove = removedUrls
+            .map((u) => (u.includes(marker) ? decodeURIComponent(u.split(marker)[1]) : null))
+            .filter(Boolean);
+          if (pathsToRemove.length > 0) {
+            await supabase.storage.from('vehicle-photos').remove(pathsToRemove).catch(() => {});
+          }
+          setRemovedUrls([]);
+        }
         showToast('Vehicle updated live!');
       } else {
         const { error } = await supabase.from('vehicles').insert([{ ...payload, status: 'Available' }]);

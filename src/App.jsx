@@ -29,6 +29,7 @@ const DEFAULT_FILTERS = {
 export default function App() {
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [savedIds, setSavedIds] = useState(() => {
     try {
@@ -42,30 +43,34 @@ export default function App() {
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [toast, setToast] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    async function loadVehicles() {
-      if (!supabase) {
-        setLoading(false);
-        return;
-      }
-      setLoading(true);
+  const loadVehicles = async () => {
+    if (!supabase) {
+      setFetchError(true);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setFetchError(false);
+    try {
       const { data, error } = await supabase
         .from('vehicles')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (active) {
-        if (!error && Array.isArray(data)) {
-          setVehicles(data.map(mapVehicleRow));
-        }
-        setLoading(false);
+      if (error || !Array.isArray(data)) {
+        setFetchError(true);
+      } else {
+        setVehicles(data.map(mapVehicleRow));
       }
+    } catch {
+      setFetchError(true);
+    } finally {
+      setLoading(false);
     }
+  };
+
+  useEffect(() => {
     loadVehicles();
-    return () => {
-      active = false;
-    };
   }, []);
 
   useEffect(() => {
@@ -186,6 +191,8 @@ export default function App() {
           vehicles={filteredVehicles}
           allVehicles={vehicles}
           loading={loading}
+          fetchError={fetchError}
+          onRetry={loadVehicles}
           filters={filters}
           onChangeFilter={handleChangeFilter}
           onResetFilters={() => setFilters(DEFAULT_FILTERS)}
