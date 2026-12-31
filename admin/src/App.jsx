@@ -57,6 +57,8 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
   const [toast, setToast] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   const fileInputRef = useRef(null);
 
@@ -328,27 +330,38 @@ export default function App() {
     }
   };
 
-  const handleDelete = async (v) => {
-    const ok = window.confirm(`Permanently delete ${v.year} ${v.make} ${v.model}?`);
-    if (!ok) return;
+  const handleDelete = (v) => {
+    setDeleteTarget(v);
+  };
 
-    // 1. Delete Storage folder files
+  const confirmDelete = async () => {
+    if (!deleteTarget || deleting) return;
+    const v = deleteTarget;
+    setDeleting(true);
+
     try {
-      const { data: files } = await supabase.storage.from('vehicle-photos').list(v.stock_no);
-      if (files && files.length > 0) {
-        await supabase.storage
-          .from('vehicle-photos')
-          .remove(files.map((f) => `${v.stock_no}/${f.name}`));
+      // 1. Delete Storage folder files
+      try {
+        const { data: files } = await supabase.storage.from('vehicle-photos').list(v.stock_no);
+        if (files && files.length > 0) {
+          await supabase.storage
+            .from('vehicle-photos')
+            .remove(files.map((f) => `${v.stock_no}/${f.name}`));
+        }
+      } catch {
+        // continue deleting DB row even if folder already empty
       }
-    } catch {
-      // continue deleting DB row even if folder already empty
-    }
 
-    // 2. Delete DB row
-    const { error } = await supabase.from('vehicles').delete().eq('id', v.id);
-    if (!error) {
+      // 2. Delete DB row
+      const { error } = await supabase.from('vehicles').delete().eq('id', v.id);
+      if (error) throw error;
       setVehicles((prev) => prev.filter((x) => x.id !== v.id));
-      showToast('Vehicle & photos deleted.');
+      setDeleteTarget(null);
+      showToast('Vehicle & photos permanently deleted.');
+    } catch (err) {
+      showToast('Could not delete vehicle: ' + (err.message || 'Please try again'));
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -819,6 +832,65 @@ export default function App() {
           </form>
         )}
       </main>
+
+      {deleteTarget && (
+        <div
+          className="confirm-backdrop"
+          onClick={(e) => !deleting && e.target === e.currentTarget && setDeleteTarget(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+        >
+          <div className="confirm-card">
+            <div className="confirm-icon">
+              <Trash2 size={24} />
+            </div>
+            <h3 id="confirm-delete-title" className="font-display" style={{ fontSize: '1.15rem', color: '#0a1a40', marginBottom: 6 }}>
+              Delete This Vehicle?
+            </h3>
+            <p style={{ fontSize: '0.86rem', color: '#64748b', marginBottom: 14, lineHeight: 1.5 }}>
+              This will permanently remove the listing and all of its photos from the live Toscana
+              Motors website. This action cannot be undone.
+            </p>
+
+            <div className="confirm-preview">
+              <img
+                src={deleteTarget.thumb_image || deleteTarget.cover_image}
+                alt={deleteTarget.model}
+                className="stock-thumb"
+              />
+              <div style={{ minWidth: 0, textAlign: 'left' }}>
+                <div className="stock-title">
+                  {deleteTarget.year} {deleteTarget.make} {deleteTarget.model}
+                </div>
+                <div className="stock-meta tabular">
+                  {deleteTarget.stock_no} • {formatZAR(deleteTarget.price)}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid-2" style={{ marginTop: 18 }}>
+              <button
+                type="button"
+                className="btn btn-outline"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-danger-solid"
+                disabled={deleting}
+                onClick={confirmDelete}
+              >
+                <Trash2 size={15} />
+                {deleting ? 'Deleting...' : 'Yes, Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {toast && <div className="toast">{toast}</div>}
     </>
