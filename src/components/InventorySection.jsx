@@ -1,5 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, Heart, MessageCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Search,
+  SlidersHorizontal,
+  Heart,
+  MessageCircle,
+  ArrowDownWideNarrow,
+  Check,
+  X,
+} from 'lucide-react';
 import {
   SA_MAKES,
   SA_BODY_TYPES,
@@ -12,6 +20,17 @@ import {
   buildWhatsAppUrl,
 } from '../data/vehicles';
 import VehicleCard from './VehicleCard';
+
+const SORT_OPTIONS = [
+  { value: 'featured', label: 'Default' },
+  { value: 'price-asc', label: 'Price (low to high)' },
+  { value: 'price-desc', label: 'Price (high to low)' },
+  { value: 'year-asc', label: 'Year (low to high)' },
+  { value: 'year-desc', label: 'Year (high to low)' },
+  { value: 'mileage-asc', label: 'Mileage (low to high)' },
+  { value: 'mileage-desc', label: 'Mileage (high to low)' },
+  { value: 'recent', label: 'Most recent' },
+];
 
 export default function InventorySection({
   vehicles,
@@ -26,10 +45,23 @@ export default function InventorySection({
   onOpenDetail,
 }) {
   const [visibleCount, setVisibleCount] = useState(12);
+  const [sortOpen, setSortOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const sortRef = useRef(null);
 
   useEffect(() => {
     setVisibleCount(12);
   }, [filters]);
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (sortRef.current && !sortRef.current.contains(e.target)) {
+        setSortOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const makeCounts = useMemo(() => {
     const map = {};
@@ -47,180 +79,249 @@ export default function InventorySection({
   const inStockMakes = allMakes.filter((m) => makeCounts[m] > 0);
   const otherMakes = allMakes.filter((m) => !makeCounts[m]);
 
+  const activeFilterCount = [
+    filters.query.trim() !== '',
+    filters.make !== 'All',
+    filters.bodyType !== 'All',
+    filters.minPrice !== 'All',
+    filters.maxPrice !== 'All',
+    filters.minYear !== 'All',
+    filters.maxYear !== 'All',
+    filters.maxMileage !== 'All',
+    filters.transmission !== 'All',
+    filters.fuel !== 'All',
+  ].filter(Boolean).length;
+
+  const currentSortLabel =
+    SORT_OPTIONS.find((o) => o.value === filters.sort)?.label || 'Default';
+
   const visibleVehicles = vehicles.slice(0, visibleCount);
   const remaining = Math.max(0, vehicles.length - visibleCount);
 
   return (
     <section id="showroom" className="section section-showroom">
       <div className="container">
-        <div className="section-header">
+        <div className="section-header" style={{ marginBottom: 20 }}>
           <div>
             <div className="section-eyebrow">
               <SlidersHorizontal size={14} />
               Live Showroom Inventory
             </div>
-            <h2 className="section-title">Explore Quality Pre-Owned Vehicles</h2>
-            <p className="section-subtitle">
-              Filter by make, price range, year, mileage, body type, or transmission — or open any
-              vehicle for full photo galleries and direct WhatsApp finance enquiries.
-            </p>
+            <h2 className="section-title">Cars For Sale</h2>
           </div>
         </div>
 
-        <div className="filter-bar">
-          <div className="filter-grid filter-grid-expanded">
-            <div className="filter-input-wrap">
-              <Search size={16} />
-              <input
-                type="text"
-                className="filter-input with-icon"
-                placeholder="Search make, model, stock #..."
-                value={filters.query}
-                onChange={(e) => onChangeFilter('query', e.target.value)}
-              />
-            </div>
-
-            <select
-              className="filter-input"
-              value={filters.make}
-              onChange={(e) => onChangeFilter('make', e.target.value)}
-              aria-label="Filter by make"
-            >
-              <option value="All">All Makes</option>
-              <optgroup label="In Stock Now">
-                {inStockMakes.map((m) => (
-                  <option key={m} value={m}>
-                    {m} ({makeCounts[m]})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="All SA Makes">
-                {otherMakes.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-
-            <select
-              className="filter-input"
-              value={filters.bodyType}
-              onChange={(e) => onChangeFilter('bodyType', e.target.value)}
-              aria-label="Filter by body type"
-            >
-              <option value="All">All Body Types</option>
-              {SA_BODY_TYPES.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input tabular"
-              value={filters.minPrice}
-              onChange={(e) => onChangeFilter('minPrice', e.target.value)}
-              aria-label="Filter by min price"
-            >
-              <option value="All">Min Price</option>
-              {SA_PRICE_STEPS.map((p) => (
-                <option key={p} value={p}>{formatZAR(p)}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input tabular"
-              value={filters.maxPrice}
-              onChange={(e) => onChangeFilter('maxPrice', e.target.value)}
-              aria-label="Filter by max price"
-            >
-              <option value="All">Max Price</option>
-              {SA_PRICE_STEPS.map((p) => (
-                <option key={p} value={p}>{formatZAR(p)}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input tabular"
-              value={filters.minYear}
-              onChange={(e) => onChangeFilter('minYear', e.target.value)}
-              aria-label="Filter by min year"
-            >
-              <option value="All">Min Year</option>
-              {SA_YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>{y}+</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input tabular"
-              value={filters.maxMileage}
-              onChange={(e) => onChangeFilter('maxMileage', e.target.value)}
-              aria-label="Filter by max mileage"
-            >
-              <option value="All">Max Mileage</option>
-              {SA_MILEAGE_OPTIONS.map((km) => (
-                <option key={km} value={km}>Up to {formatKm(km)}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input"
-              value={filters.transmission}
-              onChange={(e) => onChangeFilter('transmission', e.target.value)}
-              aria-label="Filter by transmission"
-            >
-              <option value="All">Transmission</option>
-              <option value="Automatic">Automatic</option>
-              <option value="Manual">Manual</option>
-            </select>
-
-            <select
-              className="filter-input"
-              value={filters.fuel}
-              onChange={(e) => onChangeFilter('fuel', e.target.value)}
-              aria-label="Filter by fuel type"
-            >
-              <option value="All">All Fuel Types</option>
-              {SA_FUEL_TYPES.map((f) => (
-                <option key={f} value={f}>{f}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-input"
-              value={filters.sort}
-              onChange={(e) => onChangeFilter('sort', e.target.value)}
-              aria-label="Sort vehicles"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="year-desc">Newest Year</option>
-              <option value="mileage-asc">Lowest Mileage</option>
-            </select>
+        {/* SLEEK SINGLE-ROW CARS.CO.ZA-STYLE TOOLBAR */}
+        <div className="showroom-toolbar">
+          <div className="showroom-count tabular">
+            {vehicles.length === 0 ? (
+              <span>0 vehicles found</span>
+            ) : (
+              <span>
+                <strong>1 - {visibleVehicles.length}</strong> of <strong>{vehicles.length}</strong>{' '}
+                vehicles
+              </span>
+            )}
+            {activeFilterCount > 0 && (
+              <button type="button" className="toolbar-clear-btn" onClick={onResetFilters}>
+                <X size={13} />
+                Clear ({activeFilterCount})
+              </button>
+            )}
           </div>
 
-          <div className="filter-footer">
-            <div className="results-count tabular">
-              Showing <span>{vehicles.length}</span> quality vehicle{vehicles.length === 1 ? '' : 's'}
-            </div>
+          <div className="showroom-toolbar-actions">
+            <button
+              type="button"
+              className={`toolbar-pill ${filtersOpen || activeFilterCount > 0 ? 'active' : ''}`}
+              onClick={() => setFiltersOpen((v) => !v)}
+            >
+              <SlidersHorizontal size={15} />
+              Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </button>
 
-            <div className="filter-toggles">
+            <button
+              type="button"
+              className={`toolbar-pill ${filters.savedOnly ? 'active' : ''}`}
+              onClick={() => onChangeFilter('savedOnly', !filters.savedOnly)}
+            >
+              <Heart size={15} fill={filters.savedOnly ? 'currentColor' : 'none'} />
+              Saved ({savedIds.length})
+            </button>
+
+            {/* CARS.CO.ZA-STYLE SORT DROPDOWN POPOVER */}
+            <div className="sort-dropdown-wrap" ref={sortRef}>
               <button
                 type="button"
-                className={`toggle-chip ${filters.savedOnly ? 'active' : ''}`}
-                onClick={() => onChangeFilter('savedOnly', !filters.savedOnly)}
+                className={`sort-trigger-btn ${sortOpen ? 'open' : ''}`}
+                onClick={() => setSortOpen((v) => !v)}
+                aria-expanded={sortOpen}
               >
-                <Heart size={14} />
-                Saved ({savedIds.length})
+                <ArrowDownWideNarrow size={16} />
+                <span>Sort: {currentSortLabel}</span>
               </button>
 
-              <button type="button" className="reset-link" onClick={onResetFilters}>
-                Reset Filters
-              </button>
+              {sortOpen && (
+                <div className="sort-popover" role="menu">
+                  {SORT_OPTIONS.map((opt) => {
+                    const selected = filters.sort === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={selected}
+                        className={`sort-radio-item ${selected ? 'selected' : ''}`}
+                        onClick={() => {
+                          onChangeFilter('sort', opt.value);
+                          setSortOpen(false);
+                        }}
+                      >
+                        <span className={`sort-radio-circle ${selected ? 'checked' : ''}`}>
+                          {selected && <Check size={12} strokeWidth={3} />}
+                        </span>
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
+
+        {/* COLLAPSIBLE FILTERS DRAWER (ONLY SHOWN WHEN CLICKED) */}
+        {filtersOpen && (
+          <div className="filter-bar filter-drawer-open">
+            <div className="filter-grid filter-grid-expanded">
+              <div className="filter-input-wrap">
+                <Search size={16} />
+                <input
+                  type="text"
+                  className="filter-input with-icon"
+                  placeholder="Search make, model, stock #..."
+                  value={filters.query}
+                  onChange={(e) => onChangeFilter('query', e.target.value)}
+                />
+              </div>
+
+              <select
+                className="filter-input"
+                value={filters.make}
+                onChange={(e) => onChangeFilter('make', e.target.value)}
+                aria-label="Filter by make"
+              >
+                <option value="All">All Makes</option>
+                <optgroup label="In Stock Now">
+                  {inStockMakes.map((m) => (
+                    <option key={m} value={m}>
+                      {m} ({makeCounts[m]})
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="All SA Makes">
+                  {otherMakes.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+
+              <select
+                className="filter-input"
+                value={filters.bodyType}
+                onChange={(e) => onChangeFilter('bodyType', e.target.value)}
+                aria-label="Filter by body type"
+              >
+                <option value="All">All Body Types</option>
+                {SA_BODY_TYPES.map((b) => (
+                  <option key={b} value={b}>{b}</option>
+                ))}
+              </select>
+
+              <select
+                className="filter-input tabular"
+                value={filters.minPrice}
+                onChange={(e) => onChangeFilter('minPrice', e.target.value)}
+                aria-label="Filter by min price"
+              >
+                <option value="All">Min Price</option>
+                {SA_PRICE_STEPS.map((p) => (
+                  <option key={p} value={p}>{formatZAR(p)}</option>
+                ))}
+              </select>
+
+              <select
+                className="filter-input tabular"
+                value={filters.maxPrice}
+                onChange={(e) => onChangeFilter('maxPrice', e.target.value)}
+                aria-label="Filter by max price"
+              >
+                <option value="All">Max Price</option>
+                {SA_PRICE_STEPS.map((p) => (
+                  <option key={p} value={p}>{formatZAR(p)}</option>
+                ))}
+              </select>
+
+              <select
+                className="filter-input tabular"
+                value={filters.minYear}
+                onChange={(e) => onChangeFilter('minYear', e.target.value)}
+                aria-label="Filter by min year"
+              >
+                <option value="All">Min Year</option>
+                {SA_YEAR_OPTIONS.map((y) => (
+                  <option key={y} value={y}>{y}+</option>
+                ))}
+              </select>
+
+              <select
+                className="filter-input tabular"
+                value={filters.maxMileage}
+                onChange={(e) => onChangeFilter('maxMileage', e.target.value)}
+                aria-label="Filter by max mileage"
+              >
+                <option value="All">Max Mileage</option>
+                {SA_MILEAGE_OPTIONS.map((km) => (
+                  <option key={km} value={km}>Up to {formatKm(km)}</option>
+                ))}
+              </select>
+
+              <select
+                className="filter-input"
+                value={filters.transmission}
+                onChange={(e) => onChangeFilter('transmission', e.target.value)}
+                aria-label="Filter by transmission"
+              >
+                <option value="All">Transmission</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+
+              <select
+                className="filter-input"
+                value={filters.fuel}
+                onChange={(e) => onChangeFilter('fuel', e.target.value)}
+                aria-label="Filter by fuel type"
+              >
+                <option value="All">All Fuel Types</option>
+                {SA_FUEL_TYPES.map((f) => (
+                  <option key={f} value={f}>{f}</option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ height: 42, padding: '0 14px', fontSize: '0.84rem' }}
+                onClick={onResetFilters}
+              >
+                Reset All
+              </button>
+            </div>
+          </div>
+        )}
 
         {vehicles.length === 0 ? (
           <div

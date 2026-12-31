@@ -100,11 +100,20 @@ export default function App() {
       case 'price-desc':
         sorted.sort((a, b) => b.price - a.price);
         break;
+      case 'year-asc':
+        sorted.sort((a, b) => a.year - b.year);
+        break;
       case 'year-desc':
         sorted.sort((a, b) => b.year - a.year);
         break;
       case 'mileage-asc':
         sorted.sort((a, b) => a.mileage - b.mileage);
+        break;
+      case 'mileage-desc':
+        sorted.sort((a, b) => b.mileage - a.mileage);
+        break;
+      case 'recent':
+        sorted.sort((a, b) => Number(b.id.replace(/\D/g, '')) - Number(a.id.replace(/\D/g, '')));
         break;
       default:
         sorted.sort((a, b) => Number(b.isNewArrival) - Number(a.isNewArrival));

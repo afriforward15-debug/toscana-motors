@@ -1892,6 +1892,183 @@ img, video {
   }
 }
 
+/* Compact Cars.co.za-style Showroom Toolbar & Sort Popover */
+.showroom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.showroom-count {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.showroom-count strong {
+  color: var(--navy-900);
+}
+
+.toolbar-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--royal-600);
+  background: var(--surface-100);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.toolbar-clear-btn:hover {
+  background: var(--royal-600);
+  color: #ffffff;
+}
+
+.showroom-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--navy-900);
+  border: 1px solid var(--chrome-300);
+  transition: all 0.16s ease;
+}
+
+.toolbar-pill:hover {
+  border-color: var(--royal-600);
+  color: var(--royal-600);
+}
+
+.toolbar-pill.active {
+  background: var(--royal-600);
+  color: #ffffff;
+  border-color: var(--royal-600);
+}
+
+.sort-dropdown-wrap {
+  position: relative;
+}
+
+.sort-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: #eef4ff;
+  color: var(--royal-600);
+  border: 1px solid rgba(0, 62, 184, 0.22);
+  transition: all 0.16s ease;
+}
+
+.sort-trigger-btn:hover,
+.sort-trigger-btn.open {
+  background: #e1ecff;
+  border-color: var(--royal-600);
+}
+
+.sort-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--chrome-200);
+  box-shadow: 0 18px 46px rgba(5, 14, 36, 0.16);
+  padding: 10px 8px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sort-radio-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.sort-radio-item:hover {
+  background: var(--surface-50);
+}
+
+.sort-radio-item.selected {
+  font-weight: 700;
+  color: var(--royal-600);
+  background: #f2f6ff;
+}
+
+.sort-radio-circle {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.sort-radio-circle.checked {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+}
+
+.filter-drawer-open {
+  margin-bottom: 22px;
+}
+
+@media (max-width: 640px) {
+  .showroom-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .showroom-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sort-popover {
+    right: 0;
+    left: auto;
+    width: 232px;
+  }
+}
+
 /* Responsive utility & modal classes */
 .dealer-portal-grid {
   display: grid;
