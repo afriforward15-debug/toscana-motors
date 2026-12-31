@@ -17,7 +17,12 @@ const DEFAULT_FILTERS = {
   query: '',
   make: 'All',
   bodyType: 'All',
+  minPrice: 'All',
   maxPrice: 'All',
+  minYear: 'All',
+  maxYear: 'All',
+  maxMileage: 'All',
+  transmission: 'All',
   fuel: 'All',
   sort: 'featured',
   savedOnly: false,
@@ -73,10 +78,15 @@ export default function App() {
       if (filters.make !== 'All' && v.make !== filters.make) return false;
       if (filters.bodyType !== 'All' && v.bodyType !== filters.bodyType) return false;
       if (filters.fuel !== 'All' && v.fuel !== filters.fuel) return false;
+      if (filters.transmission !== 'All' && v.transmission !== filters.transmission) return false;
+      if (filters.minPrice !== 'All' && v.price < Number(filters.minPrice)) return false;
       if (filters.maxPrice !== 'All' && v.price > Number(filters.maxPrice)) return false;
+      if (filters.minYear !== 'All' && v.year < Number(filters.minYear)) return false;
+      if (filters.maxYear !== 'All' && v.year > Number(filters.maxYear)) return false;
+      if (filters.maxMileage !== 'All' && v.mileage > Number(filters.maxMileage)) return false;
       if (filters.savedOnly && !savedIds.includes(v.id)) return false;
       if (q) {
-        const hay = `${v.year} ${v.make} ${v.model} ${v.stockNo} ${v.bodyType}`.toLowerCase();
+        const hay = `${v.year} ${v.make} ${v.model} ${v.stockNo} ${v.bodyType} ${v.color}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -106,8 +116,8 @@ export default function App() {
     setFilters((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleHeroSearch = ({ make, bodyType, maxPrice }) => {
-    setFilters({ ...DEFAULT_FILTERS, make, bodyType, maxPrice });
+  const handleHeroSearch = (partialFilters) => {
+    setFilters({ ...DEFAULT_FILTERS, ...partialFilters });
   };
 
   const handleQuickFilter = (partial) => {
@@ -184,15 +194,14 @@ export default function App() {
 
         <InventorySection
           vehicles={filteredVehicles}
-          makes={makes}
-          bodyTypes={bodyTypes}
+          allVehicles={vehicles}
           filters={filters}
           onChangeFilter={handleChangeFilter}
           onResetFilters={() => setFilters(DEFAULT_FILTERS)}
           savedIds={savedIds}
           compareIds={compareIds}
-          onToggleSave={handleToggleSave}
-          onToggleCompare={handleToggleCompare}
+          onToggleSave={onToggleSave}
+          onToggleCompare={onToggleCompare}
           onOpenDetail={(car) => setSelectedVehicle(car)}
         />
 

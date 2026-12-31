@@ -1703,6 +1703,195 @@ img, video {
   font-weight: 600;
 }
 
+.hero-cars-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: 38px;
+  align-items: center;
+}
+
+.hero-cars-grid > * {
+  min-width: 0;
+}
+
+.hero-heading-compact {
+  margin-bottom: 18px;
+}
+
+.hero-title-sm {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  margin-bottom: 6px;
+}
+
+.hero-tagline-italic {
+  font-size: 0.98rem;
+  color: rgba(226, 232, 240, 0.9);
+  font-style: italic;
+}
+
+/* Cars.co.za-inspired sleek white search card */
+.cars-search-card {
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 28px 68px rgba(5, 14, 36, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cars-search-input-wrap {
+  position: relative;
+}
+
+.cars-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--royal-600);
+  pointer-events: none;
+}
+
+.cars-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  border-radius: 99px;
+  border: 1px solid var(--chrome-300);
+  background: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(5, 14, 36, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cars-search-input:focus {
+  border-color: var(--royal-600);
+  box-shadow: 0 0 0 3px rgba(0, 62, 184, 0.14);
+}
+
+.cars-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cars-row-2 > * {
+  min-width: 0;
+}
+
+.cars-select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--chrome-300);
+  background: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cars-select:focus {
+  border-color: var(--royal-600);
+  box-shadow: 0 0 0 3px rgba(0, 62, 184, 0.12);
+}
+
+.cars-reset-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.cars-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--royal-600);
+  padding: 4px 6px;
+}
+
+.cars-reset-btn:hover {
+  text-decoration: underline;
+}
+
+.cars-submit-btn {
+  width: 100%;
+  height: 48px;
+  font-size: 0.96rem;
+  border-radius: 12px;
+}
+
+.hero-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-quick-pills {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.hero-dark-pill {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.18s ease;
+}
+
+.hero-dark-pill:hover {
+  background: var(--cobalt-500);
+  color: #ffffff;
+  border-color: var(--cobalt-500);
+}
+
+.filter-grid-expanded {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1120px) {
+  .hero-cars-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .filter-grid-expanded {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cars-search-card {
+    padding: 15px;
+    border-radius: 18px;
+    gap: 9px;
+  }
+
+  .cars-select {
+    font-size: 0.82rem;
+    padding: 0 9px;
+  }
+
+  .filter-grid-expanded {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive utility & modal classes */
 .dealer-portal-grid {
   display: grid;
