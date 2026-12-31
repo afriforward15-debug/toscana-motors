@@ -76,9 +76,11 @@ export default function VehicleCard({
         <div className="media-bottom-strip">
           <span className="photo-count-pill">
             <Camera size={12} />
-            {vehicle.gallery?.length || 1} Photos
+            {vehicle.gallery?.length || 1} Photo{(vehicle.gallery?.length || 1) === 1 ? '' : 's'}
           </span>
-          <span className="photo-count-pill">{vehicle.stockNo}</span>
+          <span className="photo-count-pill stock-pill" title={vehicle.stockNo}>
+            {vehicle.stockNo}
+          </span>
         </div>
       </div>
 
@@ -87,7 +89,11 @@ export default function VehicleCard({
           <div className="vehicle-make-year">
             {vehicle.year} • {vehicle.bodyType}
           </div>
-          <h3 className="vehicle-name" onClick={() => onOpenDetail(vehicle)}>
+          <h3
+            className="vehicle-name"
+            title={`${vehicle.make} ${vehicle.model}`}
+            onClick={() => onOpenDetail(vehicle)}
+          >
             {vehicle.make} {vehicle.model}
           </h3>
         </div>

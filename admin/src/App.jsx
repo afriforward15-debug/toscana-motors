@@ -255,14 +255,22 @@ export default function App() {
         }
       }
 
+      const cleanPrice = Number(String(form.price).replace(/[^\d]/g, ''));
+      const cleanMileage = Number(String(form.mileage).replace(/[^\d]/g, '') || 0);
+      if (!cleanPrice || cleanPrice < 1000) {
+        showToast('Please enter a valid price in ZAR (e.g. 189999).');
+        setSaving(false);
+        return;
+      }
+
       setUploadStatus('Publishing to live website...');
       const payload = {
         stock_no: stockNo,
         make: form.make.trim(),
         model: form.model.trim(),
         year: Number(form.year),
-        price: Number(String(form.price).replace(/[^\d]/g, '')),
-        mileage: Number(String(form.mileage).replace(/[^\d]/g, '') || 0),
+        price: cleanPrice,
+        mileage: cleanMileage,
         body_type: form.bodyType,
         transmission: form.transmission,
         fuel: form.fuel,
@@ -498,6 +506,35 @@ export default function App() {
               <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>
                 Loading live inventory...
               </div>
+            ) : filtered.length === 0 ? (
+              <div className="form-card" style={{ textAlign: 'center', padding: '36px 20px' }}>
+                <div style={{ fontWeight: 800, color: '#0a1a40', marginBottom: 6 }}>
+                  {vehicles.length === 0 ? 'No vehicles in showroom yet' : 'No matching vehicles'}
+                </div>
+                <p style={{ fontSize: '0.86rem', color: '#64748b', marginBottom: 14 }}>
+                  {vehicles.length === 0
+                    ? 'Tap below to publish your first car live to Toscana Motors.'
+                    : 'Try clearing your search or status filter.'}
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
+                  {vehicles.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => {
+                        setSearch('');
+                        setStatusFilter('All');
+                      }}
+                    >
+                      Clear Search
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-primary" onClick={startAddNew}>
+                    <PlusCircle size={16} />
+                    Add New Car
+                  </button>
+                </div>
+              </div>
             ) : (
               <div className="stock-list">
                 {filtered.map((v) => {
@@ -653,12 +690,20 @@ export default function App() {
                 />
               </div>
               <div className="field">
-                <label>Price (ZAR)</label>
+                <label>
+                  Price (ZAR){' '}
+                  {String(form.price).replace(/[^\d]/g, '') && (
+                    <span className="tabular" style={{ color: '#003eb8' }}>
+                      — {formatZAR(String(form.price).replace(/[^\d]/g, ''))}
+                    </span>
+                  )}
+                </label>
                 <input
                   required
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   className="input tabular"
-                  placeholder="e.g. 199999"
+                  placeholder="e.g. 199 999"
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: e.target.value })}
                 />
@@ -667,12 +712,20 @@ export default function App() {
 
             <div className="grid-2">
               <div className="field">
-                <label>Mileage (km)</label>
+                <label>
+                  Mileage (km){' '}
+                  {String(form.mileage).replace(/[^\d]/g, '') && (
+                    <span className="tabular" style={{ color: '#003eb8' }}>
+                      — {formatKm(String(form.mileage).replace(/[^\d]/g, ''))}
+                    </span>
+                  )}
+                </label>
                 <input
                   required
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   className="input tabular"
-                  placeholder="e.g. 68000"
+                  placeholder="e.g. 68 000"
                   value={form.mileage}
                   onChange={(e) => setForm({ ...form, mileage: e.target.value })}
                 />
