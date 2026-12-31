@@ -200,8 +200,8 @@ export default function App() {
           onResetFilters={() => setFilters(DEFAULT_FILTERS)}
           savedIds={savedIds}
           compareIds={compareIds}
-          onToggleSave={onToggleSave}
-          onToggleCompare={onToggleCompare}
+          onToggleSave={handleToggleSave}
+          onToggleCompare={handleToggleCompare}
           onOpenDetail={(car) => setSelectedVehicle(car)}
         />
 
