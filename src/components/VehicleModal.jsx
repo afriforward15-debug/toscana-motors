@@ -46,11 +46,11 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
     >
       <div className="modal-panel">
         <div className="modal-header">
-          <div>
-            <div style={{ fontSize: '0.76rem', color: '#93c5fd', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: '0.74rem', color: '#93c5fd', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Stock #{vehicle.stockNo} • {vehicle.condition}
             </div>
-            <h3 style={{ fontSize: '1.28rem', fontWeight: 800 }}>
+            <h3 className="modal-title-heading">
               {vehicle.year} {vehicle.make} {vehicle.model}
             </h3>
           </div>
@@ -97,18 +97,7 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
               </p>
 
               {/* SPECS GRID */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                  gap: 10,
-                  marginTop: 18,
-                  padding: 16,
-                  background: '#f4f7fc',
-                  borderRadius: 14,
-                  border: '1px solid #e2e8f0',
-                }}
-              >
+              <div className="detail-specs-grid">
                 {[
                   ['Year', vehicle.year],
                   ['Mileage', formatKm(vehicle.mileage)],
@@ -119,11 +108,11 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                   ['Exterior Color', vehicle.color],
                   ['Service History', vehicle.serviceHistory],
                 ].map(([label, val]) => (
-                  <div key={label}>
-                    <div style={{ fontSize: '0.73rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
+                  <div key={label} style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
                       {label}
                     </div>
-                    <div className="tabular" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0a1a40' }}>
+                    <div className="tabular" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0a1a40', overflowWrap: 'anywhere' }}>
                       {val}
                     </div>
                   </div>
@@ -181,7 +170,7 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                   {formatZAR(vehicle.price)}
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <div className="detail-cta-grid">
                   <a
                     href={financeWaUrl}
                     target="_blank"

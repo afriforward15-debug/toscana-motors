@@ -15,7 +15,7 @@ export default function CompareDrawer({ vehicles, onRemove, onClear, onOpenDetai
           <strong style={{ fontSize: '0.88rem' }}>Compare ({vehicles.length}/3)</strong>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="compare-tray-chips">
           {vehicles.map((v) => (
             <div
               key={v.id}
@@ -80,7 +80,7 @@ export default function CompareDrawer({ vehicles, onRemove, onClear, onOpenDetai
               </button>
             </div>
 
-            <div className="modal-body" style={{ overflowX: 'auto' }}>
+            <div className="modal-body compare-table-wrap">
               <table className="compare-table">
                 <thead>
                   <tr>

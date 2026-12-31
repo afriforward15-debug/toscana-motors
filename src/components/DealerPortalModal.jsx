@@ -74,7 +74,7 @@ export default function DealerPortalModal({
         </div>
 
         <div className="modal-body">
-          <div className="detail-grid" style={{ gridTemplateColumns: '0.95fr 1.05fr' }}>
+          <div className="dealer-portal-grid">
             {/* ADD NEW VEHICLE */}
             <form
               onSubmit={handleSubmit}
@@ -220,25 +220,16 @@ export default function DealerPortalModal({
                   return (
                     <div
                       key={v.id}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 12,
-                        padding: 12,
-                        borderRadius: 12,
-                        border: '1px solid #e2e8f0',
-                        background: isSold ? '#fef2f2' : '#ffffff',
-                      }}
+                      className={`dealer-stock-row ${isSold ? 'is-sold' : ''}`}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <div className="dealer-stock-info">
                         <img
                           src={v.image}
                           alt={v.model}
-                          style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 8 }}
+                          className="dealer-stock-thumb"
                         />
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0a1a40' }}>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="dealer-stock-title">
                             {v.year} {v.make} {v.model}
                           </div>
                           <div className="tabular" style={{ fontSize: '0.78rem', color: '#64748b' }}>
@@ -247,7 +238,7 @@ export default function DealerPortalModal({
                         </div>
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div className="dealer-stock-actions">
                         <button
                           type="button"
                           onClick={() => onToggleSold(v.id)}

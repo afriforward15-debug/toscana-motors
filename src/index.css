@@ -1703,6 +1703,117 @@ img, video {
   font-weight: 600;
 }
 
+/* Responsive utility & modal classes */
+.dealer-portal-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 28px;
+}
+
+.dealer-portal-grid > * {
+  min-width: 0;
+}
+
+.dealer-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--chrome-200);
+  background: #ffffff;
+}
+
+.dealer-stock-row.is-sold {
+  background: #fef2f2;
+}
+
+.dealer-stock-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dealer-stock-thumb {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.dealer-stock-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--navy-900);
+  overflow-wrap: anywhere;
+}
+
+.dealer-stock-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal-title-heading {
+  font-size: clamp(1.02rem, 2.2vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.detail-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--surface-50);
+  border-radius: 14px;
+  border: 1px solid var(--chrome-200);
+}
+
+.detail-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.compare-tray-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.finance-panel-title {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.tradein-card-title {
+  font-size: clamp(1.32rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 8px;
+}
+
+.contact-row > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
@@ -1710,7 +1821,8 @@ img, video {
   .hero-top-grid,
   .finance-trade-grid,
   .showroom-grid,
-  .detail-grid {
+  .detail-grid,
+  .dealer-portal-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1934,5 +2046,85 @@ img, video {
     right: 16px;
     width: 50px;
     height: 50px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .dealer-stock-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dealer-stock-actions {
+    justify-content: flex-end;
+  }
+
+  .detail-cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-specs-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+
+  .compare-table th {
+    width: 110px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .compare-table td {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    min-width: 145px;
+  }
+
+  .map-frame,
+  .map-frame iframe {
+    min-height: 260px;
+  }
+
+  .filter-bar {
+    padding: 14px;
+  }
+
+  .filter-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quick-pill {
+    padding: 5px 11px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .vehicle-specs,
+  .detail-specs-grid,
+  .vehicle-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .banks-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .hero-stat strong {
+    font-size: 0.92rem;
+  }
+
+  .hero-stat span {
+    font-size: 0.72rem;
   }
 }

@@ -43,7 +43,7 @@ export default function FinanceTradeIn({ onShowToast }) {
                 Fast South African Bank Finance
               </div>
 
-              <h2 className="font-display" style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1.15, marginBottom: 14 }}>
+              <h2 className="font-display finance-panel-title">
                 Approved With All Major South African Banks
               </h2>
 
@@ -98,7 +98,7 @@ export default function FinanceTradeIn({ onShowToast }) {
               <RefreshCw size={14} />
               Trade-In or Sell Your Car
             </div>
-            <h3 className="font-display" style={{ fontSize: '1.7rem', fontWeight: 800, color: '#0a1a40', marginBottom: 8 }}>
+            <h3 className="font-display tradein-card-title">
               Get a Top Trade-In Valuation Today
             </h3>
             <p style={{ color: '#475569', fontSize: '0.92rem', marginBottom: 22 }}>
