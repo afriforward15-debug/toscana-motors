@@ -3,7 +3,10 @@ dist
 .vercel
 .env
 .env.local
+admin/node_modules
+admin/dist
+admin/.vercel
+admin/.env
+admin/.env.local
 *.log
 .DS_Store
-
-.vercel

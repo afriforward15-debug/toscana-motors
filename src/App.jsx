@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { INITIAL_VEHICLES, DEALER_INFO, buildWhatsAppUrl } from './data/vehicles';
+import { DEALER_INFO, buildWhatsAppUrl } from './data/vehicles';
+import { supabase, mapVehicleRow } from './lib/supabase';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustStrip from './components/TrustStrip';
@@ -9,9 +10,6 @@ import VehicleModal from './components/VehicleModal';
 import CompareDrawer from './components/CompareDrawer';
 import FinanceTradeIn from './components/FinanceTradeIn';
 import ShowroomFooter from './components/ShowroomFooter';
-import DealerPortalModal from './components/DealerPortalModal';
-
-const STORAGE_KEY = 'toscana_motors_stock_v5';
 
 const DEFAULT_FILTERS = {
   query: '',
@@ -29,48 +27,59 @@ const DEFAULT_FILTERS = {
 };
 
 export default function App() {
-  const [vehicles, setVehicles] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return INITIAL_VEHICLES;
-  });
-
+  const [vehicles, setVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
-  const [savedIds, setSavedIds] = useState([]);
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      const s = localStorage.getItem('toscana_saved_v1');
+      return s ? JSON.parse(s) : [];
+    } catch {
+      return [];
+    }
+  });
   const [compareIds, setCompareIds] = useState([]);
   const [selectedVehicle, setSelectedVehicle] = useState(null);
-  const [dealerPortalOpen, setDealerPortalOpen] = useState(false);
   const [toast, setToast] = useState('');
 
   useEffect(() => {
+    let active = true;
+    async function loadVehicles() {
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      const { data, error } = await supabase
+        .from('vehicles')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (active) {
+        if (!error && Array.isArray(data)) {
+          setVehicles(data.map(mapVehicleRow));
+        }
+        setLoading(false);
+      }
+    }
+    loadVehicles();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
+      localStorage.setItem('toscana_saved_v1', JSON.stringify(savedIds));
     } catch {
       // ignore storage errors
     }
-  }, [vehicles]);
+  }, [savedIds]);
 
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3200);
   };
-
-  const makes = useMemo(
-    () => Array.from(new Set(vehicles.map((v) => v.make))).sort(),
-    [vehicles]
-  );
-
-  const bodyTypes = useMemo(
-    () => Array.from(new Set(vehicles.map((v) => v.bodyType))).sort(),
-    [vehicles]
-  );
 
   const filteredVehicles = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
@@ -113,7 +122,7 @@ export default function App() {
         sorted.sort((a, b) => b.mileage - a.mileage);
         break;
       case 'recent':
-        sorted.sort((a, b) => Number(b.id.replace(/\D/g, '')) - Number(a.id.replace(/\D/g, '')));
+        sorted.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
         break;
       default:
         sorted.sort((a, b) => Number(b.isNewArrival) - Number(a.isNewArrival));
@@ -153,31 +162,6 @@ export default function App() {
     });
   };
 
-  const handleAddVehicle = (newCar) => {
-    setVehicles((prev) => [newCar, ...prev]);
-    showToast(`Published ${newCar.year} ${newCar.make} ${newCar.model} live!`);
-  };
-
-  const handleToggleSold = (id) => {
-    setVehicles((prev) =>
-      prev.map((v) =>
-        v.id === id ? { ...v, status: v.status === 'Sold' ? 'Available' : 'Sold' } : v
-      )
-    );
-  };
-
-  const handleDeleteVehicle = (id) => {
-    setVehicles((prev) => prev.filter((v) => v.id !== id));
-    setCompareIds((prev) => prev.filter((x) => x !== id));
-    showToast('Listing removed from showroom.');
-  };
-
-  const handleResetDemo = () => {
-    setVehicles(INITIAL_VEHICLES);
-    localStorage.removeItem(STORAGE_KEY);
-    showToast('Demo showroom inventory restored.');
-  };
-
   const comparedVehicles = vehicles.filter((v) => compareIds.includes(v.id));
 
   return (
@@ -186,14 +170,11 @@ export default function App() {
         savedCount={savedIds.length}
         showSavedOnly={filters.savedOnly}
         onToggleSavedOnly={() => handleChangeFilter('savedOnly', !filters.savedOnly)}
-        onOpenDealerPortal={() => setDealerPortalOpen(true)}
       />
 
       <main>
         <Hero
           vehicles={vehicles}
-          makes={makes}
-          bodyTypes={bodyTypes}
           onHeroSearch={handleHeroSearch}
           onQuickFilter={handleQuickFilter}
           onSelectVehicle={(car) => setSelectedVehicle(car)}
@@ -204,6 +185,7 @@ export default function App() {
         <InventorySection
           vehicles={filteredVehicles}
           allVehicles={vehicles}
+          loading={loading}
           filters={filters}
           onChangeFilter={handleChangeFilter}
           onResetFilters={() => setFilters(DEFAULT_FILTERS)}
@@ -217,24 +199,13 @@ export default function App() {
         <FinanceTradeIn onShowToast={showToast} />
       </main>
 
-      <ShowroomFooter onOpenDealerPortal={() => setDealerPortalOpen(true)} />
+      <ShowroomFooter />
 
       {selectedVehicle && (
         <VehicleModal
           vehicle={selectedVehicle}
           onClose={() => setSelectedVehicle(null)}
           onShowToast={showToast}
-        />
-      )}
-
-      {dealerPortalOpen && (
-        <DealerPortalModal
-          vehicles={vehicles}
-          onAddVehicle={handleAddVehicle}
-          onToggleSold={handleToggleSold}
-          onDeleteVehicle={handleDeleteVehicle}
-          onResetDemo={handleResetDemo}
-          onClose={() => setDealerPortalOpen(false)}
         />
       )}
 

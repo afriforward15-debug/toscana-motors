@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Heart, Phone, ShieldCheck, Menu, X } from 'lucide-react';
+import { Heart, Phone, Menu, X } from 'lucide-react';
 import { DEALER_INFO } from '../data/vehicles';
 
 export default function Navbar({
   savedCount,
   showSavedOnly,
   onToggleSavedOnly,
-  onOpenDealerPortal,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,15 +53,6 @@ export default function Navbar({
 
           <button
             type="button"
-            className="nav-dealer-btn"
-            onClick={onOpenDealerPortal}
-          >
-            <ShieldCheck size={15} />
-            Dealer Portal
-          </button>
-
-          <button
-            type="button"
             className="nav-icon-btn mobile-menu-btn"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
@@ -81,18 +71,6 @@ export default function Navbar({
             <a href={DEALER_INFO.phoneHref} className="tabular" style={{ color: '#7ab4ff', fontWeight: 700 }}>
               Call {DEALER_INFO.phoneDisplay}
             </a>
-            <button
-              type="button"
-              className="btn btn-primary"
-              style={{ width: '100%', marginTop: 4 }}
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenDealerPortal();
-              }}
-            >
-              <ShieldCheck size={16} />
-              Open Dealer Portal
-            </button>
           </div>
         </div>
       )}

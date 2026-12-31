@@ -1,0 +1,25 @@
+{
+  "name": "Toscana Motors Admin",
+  "short_name": "Toscana Admin",
+  "description": "Manage Toscana Motors live showroom inventory from your phone.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050E24",
+  "theme_color": "#050E24",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

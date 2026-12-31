@@ -35,6 +35,7 @@ const SORT_OPTIONS = [
 export default function InventorySection({
   vehicles,
   allVehicles = [],
+  loading = false,
   filters,
   onChangeFilter,
   onResetFilters,
@@ -114,7 +115,30 @@ export default function InventorySection({
         {/* SLEEK SINGLE-ROW CARS.CO.ZA-STYLE TOOLBAR */}
         <div className="showroom-toolbar">
           <div className="showroom-count tabular">
-            {vehicles.length === 0 ? (
+            {loading ? (
+          <div className="vehicles-grid">
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  background: '#fff',
+                  borderRadius: 16,
+                  border: '1px solid #e2e8f0',
+                  height: 390,
+                  padding: 18,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 14,
+                }}
+              >
+                <div style={{ height: 200, borderRadius: 12, background: '#e9f0fa' }} />
+                <div style={{ height: 20, width: '72%', borderRadius: 8, background: '#e9f0fa' }} />
+                <div style={{ height: 34, width: '50%', borderRadius: 8, background: '#e9f0fa' }} />
+                <div style={{ height: 36, width: '100%', borderRadius: 10, background: '#f1f5f9', marginTop: 'auto' }} />
+              </div>
+            ))}
+          </div>
+        ) : vehicles.length === 0 ? (
               <span>0 vehicles found</span>
             ) : (
               <span>
@@ -323,7 +347,30 @@ export default function InventorySection({
           </div>
         )}
 
-        {vehicles.length === 0 ? (
+        {loading ? (
+          <div className="vehicles-grid">
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  background: '#fff',
+                  borderRadius: 16,
+                  border: '1px solid #e2e8f0',
+                  height: 390,
+                  padding: 18,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 14,
+                }}
+              >
+                <div style={{ height: 200, borderRadius: 12, background: '#e9f0fa' }} />
+                <div style={{ height: 20, width: '72%', borderRadius: 8, background: '#e9f0fa' }} />
+                <div style={{ height: 34, width: '50%', borderRadius: 8, background: '#e9f0fa' }} />
+                <div style={{ height: 36, width: '100%', borderRadius: 10, background: '#f1f5f9', marginTop: 'auto' }} />
+              </div>
+            ))}
+          </div>
+        ) : vehicles.length === 0 ? (
           <div
             style={{
               background: '#fff',

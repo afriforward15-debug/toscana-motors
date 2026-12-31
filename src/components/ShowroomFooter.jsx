@@ -7,7 +7,6 @@ import {
   Mail,
   Clock,
   Star,
-  ShieldCheck,
 } from 'lucide-react';
 import { DEALER_INFO, buildWhatsAppUrl } from '../data/vehicles';
 
@@ -29,7 +28,7 @@ const REVIEWS = [
   },
 ];
 
-export default function ShowroomFooter({ onOpenDealerPortal }) {
+export default function ShowroomFooter() {
   return (
     <>
       <section id="location" className="section section-showroom">
@@ -188,19 +187,22 @@ export default function ShowroomFooter({ onOpenDealerPortal }) {
             </div>
 
             <div>
-              <h4>Dealer Management</h4>
+              <h4>Visit Our Showroom</h4>
               <p style={{ fontSize: '0.84rem', marginBottom: 12 }}>
-                Add new stock, upload car photos, or mark vehicles as Sold in seconds.
+                Mon–Fri: 08:00 – 17:30<br />
+                Sat: 08:30 – 14:00<br />
+                19 Monument Road, Kempton Park
               </p>
-              <button
-                type="button"
-                className="btn btn-primary"
+              <a
+                href={buildWhatsAppUrl('Hi Toscana Motors, I would like to visit your showroom in Kempton Park.')}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-whatsapp"
                 style={{ padding: '9px 14px', fontSize: '0.84rem' }}
-                onClick={onOpenDealerPortal}
               >
-                <ShieldCheck size={15} />
-                Open Dealer Portal
-              </button>
+                <MessageCircle size={15} />
+                WhatsApp Sales Desk
+              </a>
             </div>
           </div>
 
