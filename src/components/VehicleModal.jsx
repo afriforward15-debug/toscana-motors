@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   Camera,
@@ -7,6 +7,10 @@ import {
   MessageCircle,
   Phone,
   CalendarCheck,
+  ZoomIn,
+  ZoomOut,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import {
   DEALER_INFO,
@@ -17,6 +21,8 @@ import {
 
 export default function VehicleModal({ vehicle, onClose, onShowToast }) {
   const [activePhoto, setActivePhoto] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
 
   // Test drive booking state
   const [tdName, setTdName] = useState('');
@@ -25,6 +31,24 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
   const [tdBooked, setTdBooked] = useState(false);
 
   const photos = vehicle.gallery?.length ? vehicle.gallery : [vehicle.image];
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+        setZoomed(false);
+      } else if (e.key === 'ArrowRight' && photos.length > 1) {
+        setZoomed(false);
+        setActivePhoto((i) => (i + 1) % photos.length);
+      } else if (e.key === 'ArrowLeft' && photos.length > 1) {
+        setZoomed(false);
+        setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen, photos.length]);
 
   const financeWaUrl = buildWhatsAppUrl(
     `Hi Toscana Motors, I'd like to enquire about bank finance for the ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock: ${vehicle.stockNo}) listed at ${formatZAR(vehicle.price)}.`
@@ -79,11 +103,30 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
                 </span>
               </div>
 
-              <div className="detail-stage">
+              <div
+                className="detail-stage detail-stage-zoomable"
+                onClick={() => {
+                  setZoomed(false);
+                  setLightboxOpen(true);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    setZoomed(false);
+                    setLightboxOpen(true);
+                  }
+                }}
+                title="Click to zoom photo"
+              >
                 <img
                   src={photos[activePhoto] || vehicle.image}
                   alt={`${vehicle.make} ${vehicle.model}`}
                 />
+                <span className="detail-zoom-hint">
+                  <ZoomIn size={14} />
+                  Tap to Zoom
+                </span>
               </div>
 
               {photos.length > 1 && (
@@ -300,6 +343,83 @@ export default function VehicleModal({ vehicle, onClose, onShowToast }) {
           </div>
         </div>
       </div>
+
+      {lightboxOpen && (
+        <div
+          className="lightbox-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setLightboxOpen(false);
+              setZoomed(false);
+            }
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Zoomed vehicle photo"
+        >
+          <div className="lightbox-topbar">
+            <span className="lightbox-counter tabular">
+              {activePhoto + 1} / {photos.length} — {vehicle.year} {vehicle.make} {vehicle.model}
+            </span>
+            <div className="lightbox-controls">
+              <button
+                type="button"
+                className="lightbox-btn"
+                onClick={() => setZoomed((z) => !z)}
+                aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+              >
+                {zoomed ? <ZoomOut size={18} /> : <ZoomIn size={18} />}
+              </button>
+              <button
+                type="button"
+                className="lightbox-btn"
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setZoomed(false);
+                }}
+                aria-label="Close zoom"
+              >
+                <X size={20} />
+              </button>
+            </div>
+          </div>
+
+          {photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-prev"
+                onClick={() => {
+                  setZoomed(false);
+                  setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
+                }}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={26} />
+              </button>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-next"
+                onClick={() => {
+                  setZoomed(false);
+                  setActivePhoto((i) => (i + 1) % photos.length);
+                }}
+                aria-label="Next photo"
+              >
+                <ChevronRight size={26} />
+              </button>
+            </>
+          )}
+
+          <div className={`lightbox-stage ${zoomed ? 'is-zoomed' : ''}`}>
+            <img
+              src={photos[activePhoto] || vehicle.image}
+              alt={`${vehicle.make} ${vehicle.model} view ${activePhoto + 1}`}
+              onClick={() => setZoomed((z) => !z)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
